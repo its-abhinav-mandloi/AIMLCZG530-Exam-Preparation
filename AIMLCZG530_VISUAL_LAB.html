@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AIMLCZG530 NLP Visual Lab</title>
+  <style>
+    :root {
+      --ink: #152238;
+      --muted: #5f6c7b;
+      --paper: #f6f2e9;
+      --card: #fffdf8;
+      --line: #d8d0c2;
+      --blue: #176b87;
+      --orange: #d96c32;
+      --green: #27745b;
+      --red: #a84242;
+      --shadow: 0 10px 30px rgba(42, 52, 65, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, #d9ebea 0, transparent 30rem),
+        radial-gradient(circle at 95% 10%, #f6d9c7 0, transparent 28rem),
+        var(--paper);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header, main { width: min(1120px, calc(100% - 28px)); margin: auto; }
+    header { padding: 38px 0 20px; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1; letter-spacing: -.04em; }
+    h2, h3 { line-height: 1.2; }
+    .eyebrow { color: var(--orange); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .lede { max-width: 760px; color: var(--muted); font-size: 1.08rem; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 18px; scrollbar-width: thin; }
+    .tabs button, button.action {
+      border: 1px solid var(--line); border-radius: 999px; padding: 10px 15px;
+      background: var(--card); color: var(--ink); font-weight: 750; cursor: pointer; white-space: nowrap;
+    }
+    .tabs button.active, button.action { color: white; background: var(--blue); border-color: var(--blue); }
+    .tabs button:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(23, 107, 135, .3); outline-offset: 2px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(320px, 1.25fr); gap: 18px; }
+    .card {
+      background: rgba(255, 253, 248, .94); border: 1px solid rgba(216, 208, 194, .9);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .controls { display: grid; gap: 12px; }
+    label { display: block; font-weight: 700; }
+    input[type="number"], input[type="text"], select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; background: white; color: var(--ink); font: inherit;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--orange); }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .formula {
+      padding: 12px 14px; border-left: 4px solid var(--orange); background: #fbefe6;
+      border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto;
+    }
+    .steps { margin: 14px 0 0; padding-left: 22px; }
+    .steps li { margin: 7px 0; }
+    .result { font-size: 1.25rem; color: var(--green); font-weight: 850; }
+    .warning { color: var(--red); font-weight: 750; }
+    .prediction { border: 1px dashed var(--orange); border-radius: 12px; padding: 12px; background: #fff8f2; }
+    .viz { min-height: 260px; display: grid; place-items: center; }
+    canvas { width: 100%; max-width: 520px; height: 280px; border-radius: 14px; background: #fbfaf6; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--line); text-align: right; padding: 8px; }
+    th:first-child, td:first-child { text-align: left; }
+    .recall { margin-top: 18px; }
+    details { border-top: 1px solid var(--line); padding: 10px 0; }
+    summary { cursor: pointer; font-weight: 750; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #e1efed; color: var(--green); font-size: .84rem; font-weight: 750; }
+    footer { padding: 35px 0 50px; color: var(--muted); text-align: center; }
+    @media (max-width: 760px) {
+      header { padding-top: 24px; }
+      .grid { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; }
+      .card { padding: 16px; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">AIMLCZG530 · Offline Exam Lab</div>
+    <h1>See the formula move.</h1>
+    <p class="lede">Predict first, change the inputs, then run the calculation. Every module exposes the intermediate steps that usually disappear between a formula and an exam answer.</p>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="Visual lab modules">
+      <button class="active" data-tab="vectors">Vectors</button>
+      <button data-tab="ngram">N-grams</button>
+      <button data-tab="softmax">Softmax</button>
+      <button data-tab="sgns">SGNS Update</button>
+      <button data-tab="viterbi">Viterbi</button>
+    </nav>
+
+    <section id="vectors" class="panel active">
+      <div class="grid">
+        <div class="card controls">
+          <span class="pill">Vector semantics</span>
+          <h2>Cosine similarity</h2>
+          <p>Cosine measures angle, not length. Predict whether the vectors point in similar directions before calculating.</p>
+          <div class="prediction">
+            <label for="vec-predict">My prediction</label>
+            <select id="vec-predict"><option>Mostly similar</option><option>Mostly unrelated</option><option>Opposite</option></select>
+          </div>
+          <div class="row">
+            <div><label>A = [x, y]</label><input id="a" value="1,2"></div>
+            <div><label>B = [x, y]</label><input id="b" value="2,1"></div>
+          </div>
+          <button class="action" id="run-vectors">Run calculation</button>
+          <div class="formula">cos(A,B) = (A · B) / (||A|| ||B||)</div>
+        </div>
+        <div class="card">
+          <div class="viz"><canvas id="vector-canvas" width="520" height="280" aria-label="Two vectors drawn on axes"></canvas></div>
+          <div id="vector-output" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Rapid recall</h3>
+        <details><summary>Why can dot product be misleading for similarity?</summary><p>It grows with vector magnitude. Cosine normalizes by both lengths and focuses on direction.</p></details>
+        <details><summary>What do cosine values 1, 0, and -1 mean?</summary><p>Same direction, orthogonal directions, and opposite directions respectively.</p></details>
+      </div>
+    </section>
+
+    <section id="ngram" class="panel">
+      <div class="grid">
+        <div class="card controls">
+          <span class="pill">Language modelling</span>
+          <h2>Smoothing and perplexity</h2>
+          <p>Watch an unseen bigram move from zero probability to a nonzero estimate.</p>
+          <div class="prediction"><label><input type="checkbox" id="ngram-predict"> I predict add-k will increase this probability.</label></div>
+          <div class="row">
+            <div><label for="hw">C(history, word)</label><input id="hw" type="number" min="0" value="0"></div>
+            <div><label for="h">C(history)</label><input id="h" type="number" min="1" value="5"></div>
+            <div><label for="vocab">Vocabulary V</label><input id="vocab" type="number" min="1" value="4"></div>
+            <div><label for="k">Smoothing k</label><input id="k" type="number" min="0" step=".1" value="1"></div>
+          </div>
+          <label for="probs">Test-word probabilities (comma separated)</label>
+          <input id="probs" value="0.5,0.2,0.1">
+          <button class="action" id="run-ngram">Run calculation</button>
+          <div class="formula">P<sub>k</sub>(w|h) = (C(h,w)+k)/(C(h)+kV)<br>PP = P(W)<sup>-1/N</sup></div>
+        </div>
+        <div class="card" id="ngram-output" aria-live="polite"></div>
+      </div>
+      <div class="card recall">
+        <h3>Rapid recall</h3>
+        <details><summary>Why is one zero probability dangerous?</summary><p>Sentence probability multiplies conditional probabilities, so one zero makes the entire product zero.</p></details>
+        <details><summary>What does lower perplexity mean?</summary><p>The model assigns higher probability to the observed test sequence and is less surprised, provided models use the same test data and tokenization.</p></details>
+      </div>
+    </section>
+
+    <section id="softmax" class="panel">
+      <div class="grid">
+        <div class="card controls">
+          <span class="pill">Neural language model</span>
+          <h2>Logits → softmax → loss</h2>
+          <p>Softmax turns arbitrary logits into a probability distribution. Choose the true class and inspect its loss.</p>
+          <div class="prediction"><label for="soft-predict">Which class wins?</label><select id="soft-predict"><option>A</option><option>B</option><option>C</option></select></div>
+          <label for="logits">Logits [A, B, C]</label><input id="logits" value="2,1,0.1">
+          <label for="truth">True class</label><select id="truth"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select>
+          <button class="action" id="run-softmax">Run calculation</button>
+          <div class="formula">p_i = exp(z_i)/Σ exp(z_j)<br>L = -ln(p_true)</div>
+        </div>
+        <div class="card" id="softmax-output" aria-live="polite"></div>
+      </div>
+      <div class="card recall">
+        <h3>Rapid recall</h3>
+        <details><summary>Why subtract the maximum logit before exponentiating?</summary><p>It improves numerical stability and leaves softmax probabilities unchanged.</p></details>
+        <details><summary>When is cross-entropy small?</summary><p>When the model assigns high probability to the true class.</p></details>
+      </div>
+    </section>
+
+    <section id="sgns" class="panel">
+      <div class="grid">
+        <div class="card controls">
+          <span class="pill">Word2Vec</span>
+          <h2>One SGNS update</h2>
+          <p>For one target-context pair, calculate the prediction, error, gradient, and updated target vector.</p>
+          <div class="prediction"><label><input type="checkbox" id="sgns-predict"> I predict this update will increase the dot product for a positive pair.</label></div>
+          <div class="row">
+            <div><label>Target v</label><input id="target-v" value="0.5,0.5"></div>
+            <div><label>Context u</label><input id="context-u" value="1,0"></div>
+            <div><label for="label-t">Label t</label><select id="label-t"><option value="1">1 positive</option><option value="0">0 negative</option></select></div>
+            <div><label for="eta">Learning rate η</label><input id="eta" type="number" min="0" step=".01" value=".1"></div>
+          </div>
+          <button class="action" id="run-sgns">Run calculation</button>
+          <div class="formula">e = σ(v·u) - t<br>∇<sub>v</sub>L = e u<br>v' = v - η∇<sub>v</sub>L</div>
+        </div>
+        <div class="card" id="sgns-output" aria-live="polite"></div>
+      </div>
+      <div class="card recall">
+        <h3>Rapid recall</h3>
+        <details><summary>For a positive pair, what should training do?</summary><p>Increase the target-context dot product so the sigmoid probability moves toward 1.</p></details>
+        <details><summary>Why are there two embedding matrices?</summary><p>Words play target and context roles during training, each with its own learned vector.</p></details>
+      </div>
+    </section>
+
+    <section id="viterbi" class="panel">
+      <div class="grid">
+        <div class="card controls">
+          <span class="pill">HMM POS tagging</span>
+          <h2>Two-state Viterbi trellis</h2>
+          <p>Decode two words using states N and V. Change the emission for word 2 and watch the best path switch.</p>
+          <div class="prediction"><label for="vit-predict">Predicted path</label><select id="vit-predict"><option>N → N</option><option>N → V</option><option>V → N</option><option>V → V</option></select></div>
+          <h3>Initial and transition probabilities</h3>
+          <div class="row">
+            <div><label>π(N)</label><input id="pi-n" type="number" step=".05" value=".6"></div>
+            <div><label>π(V)</label><input id="pi-v" type="number" step=".05" value=".4"></div>
+            <div><label>a(N→N)</label><input id="ann" type="number" step=".05" value=".7"></div>
+            <div><label>a(N→V)</label><input id="anv" type="number" step=".05" value=".3"></div>
+            <div><label>a(V→N)</label><input id="avn" type="number" step=".05" value=".4"></div>
+            <div><label>a(V→V)</label><input id="avv" type="number" step=".05" value=".6"></div>
+          </div>
+          <h3>Emissions</h3>
+          <div class="row">
+            <div><label>b<sub>N</sub>(word 1)</label><input id="bn1" type="number" step=".05" value=".5"></div>
+            <div><label>b<sub>V</sub>(word 1)</label><input id="bv1" type="number" step=".05" value=".1"></div>
+            <div><label>b<sub>N</sub>(word 2)</label><input id="bn2" type="number" step=".05" value=".2"></div>
+            <div><label>b<sub>V</sub>(word 2)</label><input id="bv2" type="number" step=".05" value=".8"></div>
+          </div>
+          <button class="action" id="run-viterbi">Decode best path</button>
+          <div class="formula">δ<sub>t</sub>(j) = b<sub>j</sub>(w<sub>t</sub>) max<sub>i</sub>[δ<sub>t-1</sub>(i)a<sub>ij</sub>]</div>
+        </div>
+        <div class="card" id="viterbi-output" aria-live="polite"></div>
+      </div>
+      <div class="card recall">
+        <h3>Rapid recall</h3>
+        <details><summary>Forward versus Viterbi?</summary><p>Forward sums all paths to obtain observation likelihood; Viterbi takes maxima and stores backpointers to recover the single best state path.</p></details>
+        <details><summary>What are hidden and observed variables in POS tagging?</summary><p>POS tags are hidden states; words are observations.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>Works offline. No data leaves this page.</footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n, d = 4) => Number.isFinite(n) ? Number(n).toFixed(d).replace(/\.?0+$/, "") : "undefined";
+    const parseVector = (id) => $(id).value.split(",").map(Number);
+    const validVector = (v, size) => v.length === size && v.every(Number.isFinite);
+    const sigmoid = (x) => 1 / (1 + Math.exp(-x));
+
+    document.querySelectorAll(".tabs button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("active", b === button));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === button.dataset.tab));
+      });
+    });
+
+    function drawVectors(a, b) {
+      const canvas = $("vector-canvas"), ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height, ox = w / 2, oy = h / 2;
+      const scale = Math.min(75, 105 / Math.max(1, ...a.map(Math.abs), ...b.map(Math.abs)));
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "#d8d0c2"; ctx.lineWidth = 1;
+      for (let x = ox % scale; x < w; x += scale) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = oy % scale; y < h; y += scale) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      ctx.strokeStyle = "#5f6c7b"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+      const arrow = (v, color, label) => {
+        const x = ox + v[0] * scale, y = oy - v[1] * scale;
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(x, y); ctx.stroke();
+        const angle = Math.atan2(y - oy, x - ox);
+        ctx.beginPath(); ctx.moveTo(x, y);
+        ctx.lineTo(x - 13 * Math.cos(angle - .45), y - 13 * Math.sin(angle - .45));
+        ctx.lineTo(x - 13 * Math.cos(angle + .45), y - 13 * Math.sin(angle + .45)); ctx.closePath(); ctx.fill();
+        ctx.font = "bold 16px system-ui"; ctx.fillText(label, x + 8, y - 8);
+      };
+      arrow(a, "#176b87", "A"); arrow(b, "#d96c32", "B");
+    }
+
+    function runVectors() {
+      const a = parseVector("a"), b = parseVector("b");
+      if (!validVector(a, 2) || !validVector(b, 2)) return $("vector-output").innerHTML = '<p class="warning">Enter two numeric components per vector.</p>';
+      const dot = a[0] * b[0] + a[1] * b[1], na = Math.hypot(...a), nb = Math.hypot(...b);
+      const cosine = na && nb ? dot / (na * nb) : NaN;
+      drawVectors(a, b);
+      $("vector-output").innerHTML = `<h3>Intermediate calculation</h3><ol class="steps">
+        <li>Dot product = (${a[0]}×${b[0]}) + (${a[1]}×${b[1]}) = <strong>${fmt(dot)}</strong></li>
+        <li>||A|| = √(${a[0]}² + ${a[1]}²) = <strong>${fmt(na)}</strong></li>
+        <li>||B|| = √(${b[0]}² + ${b[1]}²) = <strong>${fmt(nb)}</strong></li>
+        <li>cos(A,B) = ${fmt(dot)} / (${fmt(na)}×${fmt(nb)})</li></ol>
+        <p class="result">Cosine similarity = ${fmt(cosine)}</p>
+        <p>Your prediction: <strong>${$("vec-predict").value}</strong></p>`;
+    }
+
+    function runNgram() {
+      const c = +$("hw").value, h = +$("h").value, V = +$("vocab").value, k = +$("k").value;
+      const ps = $("probs").value.split(",").map(Number);
+      if (![c,h,V,k,...ps].every(Number.isFinite) || h <= 0 || V <= 0 || k < 0 || ps.some(p => p <= 0 || p > 1)) {
+        return $("ngram-output").innerHTML = '<p class="warning">Use valid nonnegative counts and test probabilities in (0,1].</p>';
+      }
+      const mle = c / h, smooth = (c + k) / (h + k * V);
+      const product = ps.reduce((x,y) => x*y, 1), pp = Math.pow(product, -1 / ps.length);
+      $("ngram-output").innerHTML = `<h3>Probability estimate</h3><ol class="steps">
+        <li>MLE = ${c}/${h} = <strong>${fmt(mle)}</strong></li>
+        <li>Adjusted count = ${c}+${k} = <strong>${fmt(c+k)}</strong></li>
+        <li>Adjusted denominator = ${h}+(${k}×${V}) = <strong>${fmt(h+k*V)}</strong></li>
+        <li>Add-k probability = <strong>${fmt(smooth)}</strong></li></ol>
+        <h3>Perplexity</h3><ol class="steps">
+        <li>P(W) = ${ps.join(" × ")} = <strong>${fmt(product,6)}</strong></li>
+        <li>N = ${ps.length}</li><li>PP = ${fmt(product,6)}<sup>-1/${ps.length}</sup> = <strong>${fmt(pp)}</strong></li></ol>
+        <p class="result">${smooth > mle ? "Smoothing raised" : smooth < mle ? "Smoothing lowered" : "Smoothing kept"} this estimate; perplexity is ${fmt(pp)}.</p>`;
+    }
+
+    function runSoftmax() {
+      const z = parseVector("logits"), truth = +$("truth").value, names = ["A","B","C"];
+      if (!validVector(z, 3)) return $("softmax-output").innerHTML = '<p class="warning">Enter three numeric logits.</p>';
+      const max = Math.max(...z), exps = z.map(x => Math.exp(x - max)), sum = exps.reduce((a,b) => a+b,0);
+      const p = exps.map(x => x/sum), loss = -Math.log(p[truth]), winner = p.indexOf(Math.max(...p));
+      $("softmax-output").innerHTML = `<h3>Stable softmax</h3><ol class="steps">
+        <li>Subtract max logit ${max}: [${z.map(x => fmt(x-max)).join(", ")}]</li>
+        <li>Exponentials: [${exps.map(x => fmt(x)).join(", ")}]</li>
+        <li>Sum = <strong>${fmt(sum)}</strong></li></ol>
+        <table><thead><tr><th>Class</th><th>Logit</th><th>Probability</th></tr></thead><tbody>
+        ${p.map((x,i) => `<tr><td>${names[i]}${i===truth?" (true)":""}</td><td>${z[i]}</td><td>${fmt(x)}</td></tr>`).join("")}</tbody></table>
+        <p class="result">Winner: ${names[winner]}; loss for true class ${names[truth]} = ${fmt(loss)}</p>
+        <p>Your prediction: <strong>${$("soft-predict").value}</strong></p>`;
+    }
+
+    function runSgns() {
+      const v = parseVector("target-v"), u = parseVector("context-u"), t = +$("label-t").value, eta = +$("eta").value;
+      if (!validVector(v, 2) || !validVector(u, 2) || !Number.isFinite(eta) || eta < 0) {
+        return $("sgns-output").innerHTML = '<p class="warning">Enter two-dimensional numeric vectors and a nonnegative learning rate.</p>';
+      }
+      const dot = v[0]*u[0]+v[1]*u[1], p = sigmoid(dot), e = p-t, grad = u.map(x => e*x), next = v.map((x,i) => x-eta*grad[i]);
+      const nextDot = next[0]*u[0]+next[1]*u[1];
+      $("sgns-output").innerHTML = `<h3>Intermediate calculation</h3><ol class="steps">
+        <li>v·u = (${v[0]}×${u[0]}) + (${v[1]}×${u[1]}) = <strong>${fmt(dot)}</strong></li>
+        <li>σ(v·u) = <strong>${fmt(p)}</strong></li>
+        <li>Error e = ${fmt(p)} - ${t} = <strong>${fmt(e)}</strong></li>
+        <li>Gradient ∇v = e·u = [${grad.map(x=>fmt(x)).join(", ")}]</li>
+        <li>η∇v = [${grad.map(x=>fmt(eta*x)).join(", ")}]</li>
+        <li>v' = v - η∇v = <strong>[${next.map(x=>fmt(x)).join(", ")}]</strong></li></ol>
+        <p class="result">Dot product moved from ${fmt(dot)} to ${fmt(nextDot)}.</p>`;
+    }
+
+    function runViterbi() {
+      const ids = ["pi-n","pi-v","ann","anv","avn","avv","bn1","bv1","bn2","bv2"];
+      const x = Object.fromEntries(ids.map(id => [id, +$(id).value]));
+      if (!Object.values(x).every(n => Number.isFinite(n) && n >= 0 && n <= 1)) {
+        return $("viterbi-output").innerHTML = '<p class="warning">All probabilities must be between 0 and 1.</p>';
+      }
+      const d1n=x["pi-n"]*x.bn1, d1v=x["pi-v"]*x.bv1;
+      const nn=d1n*x.ann, vn=d1v*x.avn, nv=d1n*x.anv, vv=d1v*x.avv;
+      const d2n=Math.max(nn,vn)*x.bn2, prevN=nn>=vn?"N":"V";
+      const d2v=Math.max(nv,vv)*x.bv2, prevV=nv>=vv?"N":"V";
+      const end=d2n>=d2v?"N":"V", prev=end==="N"?prevN:prevV, path=`${prev} → ${end}`;
+      $("viterbi-output").innerHTML = `<h3>Trellis values</h3>
+        <table><thead><tr><th>Step</th><th>N</th><th>V</th></tr></thead><tbody>
+        <tr><td>word 1</td><td>${fmt(d1n)}</td><td>${fmt(d1v)}</td></tr>
+        <tr><td>best incoming before emission</td><td>max(${fmt(nn)}, ${fmt(vn)})</td><td>max(${fmt(nv)}, ${fmt(vv)})</td></tr>
+        <tr><td>word 2</td><td>${fmt(d2n)} ← ${prevN}</td><td>${fmt(d2v)} ← ${prevV}</td></tr></tbody></table>
+        <ol class="steps"><li>Initialize with π(state) × emission(word 1).</li>
+        <li>For each word-2 state, compare both incoming paths.</li>
+        <li>Multiply the larger incoming score by the word-2 emission.</li>
+        <li>Choose final max and follow its backpointer.</li></ol>
+        <p class="result">Best path: ${path}, score = ${fmt(Math.max(d2n,d2v))}</p>
+        <p>Your prediction: <strong>${$("vit-predict").value}</strong></p>`;
+    }
+
+    $("run-vectors").addEventListener("click", runVectors);
+    $("run-ngram").addEventListener("click", runNgram);
+    $("run-softmax").addEventListener("click", runSoftmax);
+    $("run-sgns").addEventListener("click", runSgns);
+    $("run-viterbi").addEventListener("click", runViterbi);
+    runVectors(); runNgram(); runSoftmax(); runSgns(); runViterbi();
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# Instructor-provided and downloaded course material
+/Class Materials/
+/OneDrive_*/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.epub
+*.xlsx
+
+# Source papers stay local; derived analyses may be tracked
+/sample-papers/source/*
+!/sample-papers/source/README.md
+
+# Local environments, credentials, and generated files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.venv/
+venv/
+env/
+node_modules/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+tmp/
+temp/
+*.log
+*.tmp
+*.swp
+*~
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
