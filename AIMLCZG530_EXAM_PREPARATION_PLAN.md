@@ -2,22 +2,47 @@
 
 ## Exam Target
 
-- Exam: June 20, 2026 (forenoon)
-- Format: closed book, 2 hours, 30% course weight
+- Exam: June 20, 2026, 09:00 AM
+- Format: closed book, 2 hours, 30 marks, 30% course weight
 - Focused study budget: two days
-- Strategy: secure calculation-heavy marks first, then compress theory into
-  answer-ready structures, then test under time pressure
+- Strategy: prepare to earn marks from mixed numericals, applications, and
+  concepts; prioritize the officially weighted topics first, then test under
+  time pressure with justification-heavy answers
 
 ## Scope And Evidence
 
 **Confirmed by the official handout:** contact sessions 1-8, where session 8
 is review. This means Sessions 1-7 listed in `PROJECT_CONTEXT.md`.
 
-**Priority inference:** no official marks split or previous paper was found.
-The supplied practice set repeatedly tests TF-IDF/cosine, n-gram probability,
-smoothing, perplexity, neural calculations, SGNS, HMM, and Viterbi. The worked
-XLSX gives a full SGNS gradient update. These are therefore high-priority, but
-their exact marks are unconfirmed.
+**Confirmed by the professor-shared exam-pattern image (analyzed June 14,
+2026):**
+
+| Topic | Marks | Signal |
+|---|---:|---|
+| Introduction (Applications) | 4 | conceptual/application |
+| Language Models | 4 | problem |
+| Neural Language Models + introduction to LLM and prompt engineering | 4 | problem/application oriented |
+| Vector semantics | 4 | problem |
+| Word embedding | 5 | problem |
+| POS Tagging | 4 | problem |
+| Statistical, ML and Neural models of POS tagging | 4 | problem/application oriented |
+
+**Important caveat:** the visible topic rows sum to 29 although the same slide
+states the paper total is 30. Use the topic pattern for prioritization, but do
+not pretend the 1-mark gap is resolved.
+
+**Still inferred from practice material:** within each broad topic, the
+supplied practice set and SGNS spreadsheet still guide which subskills are most
+likely to need numerical fluency: TF-IDF/cosine, SGNS updates, n-gram
+probabilities, smoothing, perplexity, neural calculations, HMM scoring, and
+Viterbi.
+
+**Confirmed by the June 14 recordings:** the final teaching session works
+through Viterbi, MEMM, bidirectionality, CRF/Bi-LSTM-CRF, and pretrained-model
+POS tagging. The separate review session revisits the published exam pattern
+and demonstrates the same high-value numerical families already prioritized:
+TF-IDF, SGNS updates, language-model probabilities, perplexity, and neural
+network calculations.
 
 ## Prerequisite Map
 
@@ -41,9 +66,20 @@ neural LM basics --> LLM concepts and prompt engineering
 
 | Priority | Topics | Reason |
 |---|---|---|
-| A | TF-IDF/cosine, SGNS, n-gram MLE/smoothing/perplexity, softmax/loss/parameters, HMM/Viterbi | Dense in formulas and practice numericals; errors compound |
-| B | Word2Vec/CBOW/GloVe comparisons, neural LM, POS/HMM assumptions, MEMM/neural POS | Likely mixed theory-plus-method questions |
-| C | NLU applications, levels, preprocessing, LLM/prompt methods | Faster theory marks; use concise examples |
+| A | Word embeddings; language models; vector semantics; POS tagging families | Officially weighted problem-heavy areas; most direct marks per study hour |
+| B | Neural language models; LLM/prompt engineering; statistical/ML/neural POS comparisons | Officially weighted mixed problem/application areas |
+| C | Session 1 applications, analysis levels, preprocessing, answer framing | Still officially worth 4 marks, but faster to revise once examples are stable |
+
+## Marks-Driven Implications
+
+- Use roughly 4 minutes per mark in any timed practice because the paper is 30
+  marks in 120 minutes.
+- Expect multi-part questions because the slide explicitly says subdivisions
+  may appear.
+- Do not stop at a final number in numericals; write the formula, define
+  symbols, show substitutions, and justify the result.
+- Prepare one reusable example per topic so conceptual and scenario questions
+  can be answered quickly.
 
 ## Topic Checklist
 
@@ -121,31 +157,45 @@ neural LM basics --> LLM concepts and prompt engineering
 - Visualization: state graph and trellis.
 - Mastery: define HMM components and score a short tag sequence.
 
-### 9. Forward, Viterbi, MEMM, Neural POS
+### 9. Forward, Viterbi, MEMM, CRF, And Neural POS
 
 - Concepts: Forward sums paths; Viterbi maximizes path; backpointers; MEMM as
   discriminative model with arbitrary features; label bias; bidirectional
-  context; neural sequence tagging.
+  context; CRF and Bi-LSTM-CRF intuition; transformer/pretrained-model POS
+  tagging; neural sequence tagging.
 - Formula: `delta_t(j)=max_i delta_(t-1)(i)a_ij b_j(o_t)`;
   Forward replaces max with sum.
 - Numerical: fill and backtrace a 2-state trellis.
-- Mastery: complete a fresh trellis and compare HMM/MEMM/neural taggers.
+- Mastery: complete a fresh trellis and compare HMM, MEMM, CRF, and
+  neural/pretrained taggers.
 
-## Day 1: Foundations To N-Grams
+## Targeted Recording Use
+
+Do not spend the two-day budget passively replaying both full recordings.
+
+- Use `L07` for the worked Viterbi backtrace, MEMM features, bidirectionality,
+  CRF/Bi-LSTM-CRF, and pretrained POS-tagging comparisons.
+- Use `L08` only to replay a failed worked method after attempting it:
+  TF-IDF, SGNS gradient/update, n-gram probability, perplexity, or neural
+  calculation.
+- After each clip, solve a changed example closed book. Watching alone does
+  not replace the mastery checks.
+
+## Day 1: Continue From Current Progress To Embeddings And Language Models
 
 | Time | Block |
 |---|---|
 | 07:00-07:30 | Wake, breakfast, materials, no phone |
-| 07:30-08:00 | Diagnostic: probability, logs, vectors, basic NLP |
-| 08:00-09:15 | Session 1 foundations + preprocessing + metrics |
-| 09:15-09:30 | Break |
+| 07:30-08:00 | Retrieval: Topic 1 changed example, probability, logs, vectors |
+| 08:00-09:00 | Session 1 applications + preprocessing + answer justification |
+| 09:00-09:30 | Break |
 | 09:30-11:15 | TF-IDF, vectors, cosine; 3 numericals |
 | 11:15-11:30 | Break |
 | 11:30-13:15 | Skip-gram, CBOW, GloVe; build training pairs |
 | 13:15-14:00 | Lunch and short walk |
-| 14:00-15:30 | SGNS derivation and worked spreadsheet-style update |
-| 15:30-15:50 | Break |
-| 15:50-17:35 | N-gram chain rule, Markov assumption, MLE counts |
+| 14:00-15:45 | SGNS derivation and worked spreadsheet-style update |
+| 15:45-16:00 | Break |
+| 16:00-17:35 | N-gram chain rule, Markov assumption, MLE counts |
 | 17:35-18:00 | Snack/rest |
 | 18:00-19:20 | Smoothing, interpolation, backoff, perplexity |
 | 19:20-20:00 | Dinner |
@@ -156,7 +206,8 @@ neural LM basics --> LLM concepts and prompt engineering
 | 22:30-06:30 | Sleep (8 hours) |
 
 Day 1 exit check: at least 70% on a 12-question quiz and correct method on
-TF-IDF, cosine, n-gram MLE, smoothing, perplexity, and one SGNS update.
+Topic 1 applications, TF-IDF, cosine, n-gram MLE, smoothing, perplexity, and
+one SGNS update.
 
 ## Day 2: Neural Models To Mock
 
@@ -168,13 +219,13 @@ TF-IDF, cosine, n-gram MLE, smoothing, perplexity, and one SGNS update.
 | 09:20-09:35 | Break |
 | 09:35-11:00 | Softmax, cross-entropy, parameter counting, backprop |
 | 11:00-11:15 | Break |
-| 11:15-12:00 | Neural LM and n-gram comparison |
-| 12:00-12:45 | LLMs and prompt engineering answer frames |
+| 11:15-12:05 | Neural LM and n-gram comparison |
+| 12:05-12:45 | LLMs and prompt engineering answer frames |
 | 12:45-13:30 | Lunch |
-| 13:30-15:10 | POS tags, Markov chains, HMM assumptions/numericals |
-| 15:10-15:25 | Break |
-| 15:25-17:10 | Forward and Viterbi trellis; MEMM/neural POS |
-| 17:10-17:40 | Snack and walk |
+| 13:30-15:00 | POS tags, Markov chains, HMM assumptions/numericals |
+| 15:00-15:15 | Break |
+| 15:15-17:15 | Forward/Viterbi trellis; MEMM, CRF, and neural/pretrained POS |
+| 17:15-17:40 | Snack and walk |
 | 17:40-18:20 | Formula-sheet finalization from memory |
 | 18:20-20:20 | Timed 2-hour mock, closed book |
 | 20:20-20:50 | Dinner/reset |
@@ -206,14 +257,14 @@ answer entered in `practice/error-log.md` with a repaired example.
 
 ## Timed Mock Blueprint
 
-- 15 min: Session 1 short answers and preprocessing
-- 25 min: TF-IDF/cosine/embedding concepts
-- 25 min: SGNS or Word2Vec numerical/comparison
-- 25 min: n-gram smoothing and perplexity
-- 20 min: neural network numerical and explanation
-- 10 min: LLM/prompt engineering
-- 25 min: HMM/Viterbi/POS
-- 5 min: scan all answers, units, symbols, and final boxes
+- 16 min: Introduction/applications (4 marks)
+- 16 min: Language models problem (4 marks)
+- 16 min: Neural language model plus LLM/prompting (4 marks)
+- 16 min: Vector semantics problem (4 marks)
+- 20 min: Word embedding problem (5 marks)
+- 16 min: POS tagging problem (4 marks)
+- 16 min: Statistical/ML/neural POS application/problem (4 marks)
+- 4 min: scan all answers, symbols, and unanswered subparts
 
 ## Error-Repair Method
 
@@ -235,6 +286,7 @@ Use 60-75 minutes only:
 ## Answer-Writing Strategy
 
 - Spend the first 3 minutes scanning and assigning time by marks.
+- Use approximately 4 minutes per mark unless a subpart clearly needs less.
 - For theory: definition -> mechanism -> small example -> limitation/use.
 - For algorithms: goal -> inputs -> recurrence/steps -> output -> complexity
   where known.

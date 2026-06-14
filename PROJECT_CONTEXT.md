@@ -13,11 +13,16 @@
 - Subject: Natural Language Processing
 - Course code: AIMLCZG530
 - Exam: regular mid-semester test
-- Date: June 20, 2026, forenoon
-- Pattern: closed book, two hours, 30% course weight
+- Date: June 20, 2026, 09:00 AM
+- Pattern: closed book, two hours, 30 marks, 30% course weight
 
 The date is confirmed by the Session 1 administration slide. Duration, weight,
 exam mode, and scope are confirmed by the official course handout.
+
+An instructor-provided exam-pattern image analyzed on June 14, 2026 confirms
+that the paper totals 30 marks and mixes numerical problems, scenario-based
+case studies, and conceptual questions. It also says students should justify
+answers and expect subdivisions.
 
 ## Confirmed Syllabus
 
@@ -41,16 +46,35 @@ The official handout states that the mid-semester test covers contact sessions
 
 ## Scope Inferences
 
-- High numerical priority is inferred from the supplied practice set and
-  worked SGNS spreadsheet, not from a published marks blueprint.
+- A professor-shared `EC2- Midsem Examination Question Paper Pattern` image
+  provides stronger evidence than the earlier practice-set inference. It shows
+  this topic-wise blueprint:
+  - Introduction (Applications): 4
+  - Language Models (Problem): 4
+  - Neural Language Models and Introduction to LLM and prompt engineering
+    (Problem/application oriented): 4
+  - Vector semantics (Problem): 4
+  - Word embedding (Problem): 5
+  - POS Tagging (Problem): 4
+  - Statistical, ML and Neural models of POS tagging
+    (Problem/application oriented): 4
+- The visible topic-wise marks in that image sum to 29 although the same slide
+  states the total paper is 30 marks. Keep this 1-mark mismatch visible until
+  clarified rather than forcing a false exact split.
 - Preprocessing and classification metrics appear in the practice set and
   Session 1 slides; treat them as supporting Session 1 material.
 - The supplied Class Materials distribute topics differently across files
   (for example, actual Session 7 includes LLMs and introductory HMM content).
   The handout's explicit mid-sem scope remains the authority.
-- No official previous mid-sem paper or question-wise marks distribution was
-  found. The PDF named `NLP_Practice_Set (1).pdf` is a practice set, not
-  confirmed as an instructor-issued previous paper.
+- The June 14 `L07` recording directly confirms worked Viterbi, MEMM,
+  bidirectionality, CRF/Bi-LSTM-CRF, and pretrained-model POS tagging.
+- The June 14 `L08` review recording directly reinforces TF-IDF, SGNS,
+  language-model probability, perplexity, neural calculations, and the
+  professor-shared exam pattern. It should be used for targeted repair, not
+  passive full-session review.
+- No official previous full mid-sem paper was found. The PDF named
+  `NLP_Practice_Set (1).pdf` is still a practice set, not confirmed as an
+  instructor-issued previous paper.
 
 ## Teaching Method
 
@@ -67,8 +91,11 @@ exam-ready answer, and closed-book mastery check.
 5. Neural units, softmax, loss, parameter counting, neural LM
 6. LLM and prompt-engineering concepts
 7. POS tags, Markov chains, HMM
-8. Forward/Viterbi, MEMM, bidirectional and neural taggers
+8. Forward/Viterbi, MEMM, CRF, bidirectional and neural/pretrained taggers
 9. Mixed revision and timed mock
+
+Because Session 1 foundations are already in `Practiced` status, continue from
+that assessed point rather than restarting the entire sequence.
 
 ## Existing Assets
 
@@ -77,19 +104,22 @@ exam-ready answer, and closed-book mastery check.
 - Additional slide decks: 4 PDFs
 - Worked SGNS numerical: 1 XLSX
 - Code notebooks: NLTK, spaCy, count vectorization, n-grams, TF-IDF
-- Lecture recordings: 6 MP4 files (about 2.6 GB total)
+- Lecture recordings: 8 MP4 files (about 3.4 GB total), including the June 14
+  POS/Viterbi session and mid-sem numerical revision
 - Companion guides: lectures 2-6 and 9-15, plus CBOW guide
 - Practice: one 12-page comprehensive practice set
 - Download-error logs: 2 unrelated operational text files
 
-Recordings were not watched because the handout and slides establish scope.
-Use a recording only to resolve a specific ambiguity.
+The two June 14 recordings were sampled across their timelines to identify
+topic coverage. Use recordings only for a specific worked example, ambiguity,
+or error-repair need.
 
 ## Current Project State
 
 The reusable structure, plan, tracker, tutor skill, formula sheet, visual lab,
-and Git safety rules have been created. No topic is mastered yet. The first
-lesson is Session 1 foundations followed by a short diagnostic.
+and Git safety rules have been created. No topic is mastered yet. Session 1
+foundations have already reached `Practiced`; the next study action is the
+changed-example check before advancing further.
 
 ## GitHub
 

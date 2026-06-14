@@ -1,7 +1,7 @@
 # AIMLCZG530 NLP Exam Preparation
 
 Reusable preparation workspace for the **Natural Language Processing
-(AIMLCZG530)** mid-semester examination on **June 20, 2026 (forenoon)**.
+(AIMLCZG530)** mid-semester examination on **June 20, 2026 at 09:00 AM**.
 
 ## Start Here
 

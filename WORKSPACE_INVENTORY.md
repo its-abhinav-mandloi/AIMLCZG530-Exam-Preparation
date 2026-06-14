@@ -1,6 +1,7 @@
 # Workspace Inventory
 
-Inspected recursively on June 13, 2026. Source files were not modified.
+Inspected recursively on June 13, 2026 and refreshed for new recordings on
+June 14, 2026.
 
 ## Authoritative Course Files
 
@@ -31,12 +32,18 @@ Inspected recursively on June 13, 2026. Source files were not modified.
 
 ## Lecture Recordings
 
-Six MP4 meeting recordings dated April 26, May 3, May 10, May 17, May 24, and
-May 31, 2026 are stored under `OneDrive_2_13-06-2026/Recordings/`.
+Eight MP4 recordings dated April 26 through June 14, 2026 are stored under
+`course-assets/recordings/` and total roughly 3.4 GB.
 
-Classification: lecture recordings. They total roughly 2.6 GB. They were not
-watched because the handout and slides establish scope. Use only for targeted
-clarification of a disputed derivation or instructor emphasis.
+- `L01-L06`: foundations through LLM and prompt engineering
+- `L07`: Viterbi, MEMM, bidirectionality, CRF/Bi-LSTM-CRF, and
+  neural/pretrained POS tagging
+- `L08`: mid-sem revision and worked numerical practice across TF-IDF, SGNS,
+  language modelling, perplexity, and neural networks
+
+Classification: lecture recordings. The June 14 recordings were sampled to
+confirm topic coverage. Use them for targeted worked-example repair rather
+than passive full-session replay.
 
 ## Companion Notes
 
