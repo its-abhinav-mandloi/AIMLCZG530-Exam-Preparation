@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NLP Mid-Sem Preparation</title>
+  <meta name="description" content="Interactive study hub for NLP mid-semester preparation.">
+  <style>
+    :root {
+      --bg: #10101c;
+      --bg-soft: #18263b;
+      --card: rgba(16, 17, 30, 0.9);
+      --line: rgba(156, 167, 240, 0.18);
+      --text: #f4f5fb;
+      --muted: #bac0db;
+      --accent: #ffb36f;
+      --accent-soft: #7dd3fc;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 179, 111, 0.16), transparent 22rem),
+        radial-gradient(circle at top right, rgba(125, 211, 252, 0.12), transparent 22rem),
+        linear-gradient(180deg, var(--bg), var(--bg-soft));
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    .hero,
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin-bottom: 1rem;
+      font-size: clamp(2.7rem, 8vw, 5.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .lead {
+      max-width: 64ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button.primary {
+      color: #3c2000;
+      background: var(--accent);
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      padding: 1.3rem;
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+
+    ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 0.5rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .meta-row span,
+    .note {
+      color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .span-7,
+      .span-5,
+      .span-4 {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Natural Language Processing</p>
+      <h1>Mid-Sem Prep Hub</h1>
+      <p class="lead">
+        This GitHub Pages site exposes the NLP preparation workspace as a clean entry point.
+        It links the visual lab, current study plan, revision notes, and practice areas in one place.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="./AIMLCZG530_VISUAL_LAB.html">Open Visual Lab</a>
+        <a class="button secondary" href="https://github.com/its-abhinav-mandloi/AIMLCZG530-Exam-Preparation">Open Repository</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card span-7">
+        <h2>What This Site Hosts</h2>
+        <ul>
+          <li>Interactive NLP numericals and revision tools</li>
+          <li>Exam plan, progress tracking, and project context</li>
+          <li>Notes, quizzes, mocks, and error logs</li>
+          <li>Sample-paper work and reusable tutor workflow</li>
+        </ul>
+      </article>
+
+      <article class="card span-5">
+        <h2>Quick Access</h2>
+        <div class="meta-row">
+          <strong>Visual lab</strong>
+          <span>`AIMLCZG530_VISUAL_LAB.html`</span>
+        </div>
+        <div class="meta-row">
+          <strong>Study plan</strong>
+          <span>`AIMLCZG530_EXAM_PREPARATION_PLAN.md`</span>
+        </div>
+        <div class="meta-row">
+          <strong>Progress</strong>
+          <span>`STUDY_PROGRESS.md`</span>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h2>Main Areas</h2>
+        <ul>
+          <li>`notes/`</li>
+          <li>`practice/`</li>
+          <li>`sample-papers/`</li>
+        </ul>
+      </article>
+
+      <article class="card span-4">
+        <h2>Publishing</h2>
+        <p class="note">
+          GitHub Actions is configured to deploy the repository contents directly to GitHub Pages.
+        </p>
+      </article>
+
+      <article class="card span-4">
+        <h2>Repository</h2>
+        <p class="note">
+          The repository can remain private while the Pages site is published using GitHub Pages, depending on your GitHub plan.
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
