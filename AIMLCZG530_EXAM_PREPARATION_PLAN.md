@@ -81,6 +81,31 @@ neural LM basics --> LLM concepts and prompt engineering
 - Prepare one reusable example per topic so conceptual and scenario questions
   can be answered quickly.
 
+## One-Chat-Per-Topic Workflow
+
+Use one chat for each manageable topic block. At the start of every new topic
+chat, read `PROJECT_CONTEXT.md`, `STUDY_PROGRESS.md`, and the relevant topic
+section below, then continue from the tracker instead of restarting.
+
+Each topic chat should follow this loop:
+
+1. Prerequisite diagnostic.
+2. Topic overview: what it is, why it matters, where it fits in the course,
+   and practical examples.
+3. Intuition and visualization.
+4. Notation, formulas, and derivation where needed.
+5. Fully worked exam-style example.
+6. Learner attempt on a changed example.
+7. Error diagnosis and repair.
+8. Exam-ready answer format.
+9. Closed-book mastery check.
+
+Do not mark a topic as mastered from explanation alone. Update
+`STUDY_PROGRESS.md` only after checked learner evidence.
+
+Next topic chat should start with: **Vector Semantics: TF-IDF and cosine
+similarity**.
+
 ## Topic Checklist
 
 ### 1. NLU/NLG Foundations

@@ -1,13 +1,19 @@
 ---
 name: aimlczg530-exam-tutor
-description: Teach and manage AIMLCZG530 Natural Language Processing mid-sem preparation. Use for syllabus lessons, continuing preparation, visual explanations, notes and formula sheets, step-by-step numericals, quizzes, active recall, model answers, sample-paper analysis, mock examinations, error repair, and evidence-based progress updates.
+description: Teach and manage AIMLCZG530 Natural Language Processing mid-sem preparation with every topic starting from zero in its own chat window. Use for syllabus lessons, selecting the next topic, visual explanations, notes and formula sheets, step-by-step numericals, quizzes, active recall, model answers, sample-paper analysis, mock examinations, error repair, and evidence-based progress updates.
 ---
 
 # AIMLCZG530 Exam Tutor
 
 Read repository `PROJECT_CONTEXT.md` and `STUDY_PROGRESS.md` first. Read the
-relevant part of `AIMLCZG530_EXAM_PREPARATION_PLAN.md`; continue from assessed
-progress rather than restarting.
+relevant part of `AIMLCZG530_EXAM_PREPARATION_PLAN.md`. Use assessed progress
+to choose priorities and record evidence, not to skip the zero-start teaching
+sequence.
+
+Every distinct topic must start in a new chat window. If the user switches
+topics inside an existing topic chat, pause and ask them to open a new chat
+window for the new topic. Start each topic from zero: basics, prerequisite
+context, definitions, and purpose first, even when earlier progress exists.
 
 ## Route The Task
 

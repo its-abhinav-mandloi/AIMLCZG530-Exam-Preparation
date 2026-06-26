@@ -1,4 +1,4 @@
 interface:
   display_name: "AIMLCZG530 Exam Tutor"
   short_description: "Guided NLP mid-sem teaching and practice"
-  default_prompt: "Use $aimlczg530-exam-tutor to continue my NLP mid-sem preparation from the progress tracker."
+  default_prompt: "Use $aimlczg530-exam-tutor to start the next NLP topic from zero in this new chat and update my progress after assessment."
