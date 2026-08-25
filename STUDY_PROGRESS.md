@@ -1,6 +1,6 @@
 # Study Progress
 
-Last updated: June 20, 2026
+Last updated: August 26, 2026
 
 ## Status Definitions
 
@@ -14,14 +14,17 @@ Last updated: June 20, 2026
 
 ## Current Lesson
 
-- Current sprint focus: official-pattern numerical and problem topics for the
-  June 20 exam.
-- Next action: start a dedicated topic chat for **Vector Semantics: TF-IDF and
-  cosine similarity**, then solve one changed example closed book before moving
-  to the next topic chat.
+- Current sprint focus: 2-day intensive on sessions 9-16 only (Parsing
+  through Summarization/SOTA), per `AIMLCZG530_POST_MIDSEM_2DAY_PLAN.md`.
+  Sessions 1-8 are deliberately out of scope for these two days -- they need
+  a separate refresh slot timeshared with the other three exams (Sep 6, 12,
+  13).
+- Next action: Day 1 of the 2-day plan -- Session 9 Parsing (PCFG/CKY), then
+  Session 10 Dependency Parsing, then Session 11 Encoder-Decoder/Attention/
+  Transformers/BERT.
 - Study format: one chat per manageable topic block, following the diagnostic
   -> overview -> intuition -> worked example -> learner attempt -> mastery
-  check loop in `AIMLCZG530_EXAM_PREPARATION_PLAN.md`.
+  check loop, now scheduled per `AIMLCZG530_POST_MIDSEM_2DAY_PLAN.md`.
 - Overall confidence: 1/5 (self-reported beginner; early assessed progress)
 
 ## Topic Tracker
@@ -39,6 +42,13 @@ Last updated: June 20, 2026
 | LLM and prompt engineering | Practiced | 2 | Prompting mini-check on 2026-06-20: learner correctly answered zero-shot has 0 examples, one-shot has 1 example, few-shot has 2 or more examples, and prompting does not update model weights; earlier corrected misconception that prompt examples change weights | Closed-book 4-mark comparison of pretraining, fine-tuning, prompting, and zero/one/few-shot examples |
 | POS tags, Markov chain, HMM | Needs review | 1 | Practice-paper transition probability question answered correctly on 2026-06-19: with `DT` count 100, `DT -> NN` count 60, and `DT -> JJ` count 30, learner answered `P(NN|DT)=0.6` and `P(JJ|DT)=0.3`; HMM disambiguation for `"read book"` answered correctly on 2026-06-20 with `Score(NN)=0.02` and `Score(VB)=0.001`; mini check on 2026-06-20 showed recall gaps: observations were confused with tags, transition formula notation was unreliable, Viterbi name was missed, and RNN output dimension was omitted | Repair hidden states vs observations, Viterbi recall, and RNN output dimension; then retry a 5-item mini check |
 | Forward, Viterbi, MEMM, neural POS | Not started | 1 | None | Full trellis and model comparison |
+| Parsing: chart parser, PCFG, CKY | Not started | 1 | None | CKY table fill and rule-probability question |
+| Dependency parsing: relations, transition/graph-based, neural | Not started | 1 | None | Transition-based parse trace |
+| Encoder-decoder, attention, transformers, BERT | Not started | 1 | None | Attention score numerical and BERT pretraining conceptual check |
+| Word sense disambiguation, WordNet | Not started | 1 | None | WSD algorithm walk-through |
+| Semantic web, ontology, knowledge graphs | Not started | 1 | None | KG construction conceptual check |
+| Retrieval augmented generation | Not started | 1 | None | RAG pipeline conceptual check |
+| Text summarization, SOTA applications | Not started | 1 | None | Summarization approach comparison |
 
 ## Exam Deliverables
 
