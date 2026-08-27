@@ -23,6 +23,46 @@
   T1 (and T2 if available), tabbed by chapter in advance, is what's needed
   on exam day.
 
+## Exam Question Pattern / Marks Blueprint (received 2026-08-27)
+
+A module-to-marks blueprint has now surfaced for the comprehensive exam,
+summing to 40 marks (= the exam's 40% weight). It **supersedes** the earlier
+"no official blueprint found" finding below and, importantly, pulls two
+sessions-1-8 modules back into scope that this plan had deferred entirely:
+
+| Modules | Topic | Question type | Marks |
+|---|---|---|---|
+| 2, 3 | Vector Semantics; Language Models; Neural Language Models | Problem | 5 |
+| 5, 6 | POS Tagging; Hidden Markov Models | Problem | 5 |
+| 9, 10 | Parsing (statistical/PCFG); Dependency Parsing | Problem / Theory / application (e.g. build a tree) | 6 |
+| 11 | Contextual Embedding | Problem or Theory | 6 |
+| 12, 13 | Word Sense & WordNet; Semantic Web/Ontology | Problem or Theory / application-case-study | 6 |
+| 14 | RAG | Problem or Theory | 6 |
+| 15 | Text Summarization | Problem or Theory | 6 |
+| **Total** | | | **40** |
+
+**Implications for this plan:**
+
+- **Sessions 9-15 priority is confirmed roughly even** (all 6 marks per
+  block except the 9+10 pair, which is also 6 for the pair) -- the existing
+  "treat all 7 topics as roughly equal priority" call in the finding below
+  still holds for this part of the syllabus.
+- **New gap: Modules 2, 3, 5, 6 are worth 10 of the 40 marks (25%) and are
+  explicitly "Problem" type** -- i.e. numerical/procedural, the same
+  learn-by-drilling category as the CKY fill and dependency-parse trace this
+  plan already prioritizes for sessions 9-11. These modules (Vector
+  Semantics, Language Models, Neural Language Models, POS Tagging, Hidden
+  Markov Models) were pushed to a separate, unscheduled sessions 1-8 refresh
+  slot -- that slot must now specifically include worked numericals for
+  these four modules (e.g. cosine similarity/TF-IDF/PMI, n-gram probability
+  + perplexity, POS tagging by hand, HMM Viterbi/forward), not just a
+  general refresh, given they carry a known, confirmed exam weight.
+- Sessions 13/14/15 having no textbook lookup (see finding below) is now
+  slightly lower-stakes than it first appeared, since each is capped at 6
+  marks (15% each) rather than being unbounded risk -- still worth the
+  memorize-to-recall treatment already planned, but not worth over-indexing
+  study time on relative to the Problem-type modules above.
+
 ## Critical Strategic Finding: Textbook Coverage Gap
 
 Cross-checking the course handout's "Reference" column against sessions 9-16
@@ -98,16 +138,36 @@ named slides file (where one exists), companion notes, and recording:
 | 15 Summarization/SOTA | `course-assets/post-midsem/15-summarization/` | none found | `15-summarization-companion-notes.pdf` | `15-summarization-recording.mp4` (2026-08-16) |
 | 16 Review (9-15) | none (review session) | none | none | none |
 
-The 7-recordings-to-7-sessions date match is inferred from chronological
-order and weekly cadence (all Sundays), not confirmed by filename content --
-treat it as likely correct but verify the topic at the start of a clip
-before relying on it for a specific fact. Sessions 1-8 material was left in
-its original location, since this plan does not cover it.
+**Verified 2026-08-26** by extracting and reading sample frames (ffmpeg)
+from each recording at multiple timestamps, not just filename/date: all 7
+recordings do contain the content their session number claims, as their
+majority/dominant content. Two nuances found in the process:
 
-No official previous comprehensive-exam paper or marks-by-topic blueprint
-was found for sessions 9-16 (unlike the mid-sem, which had a shared pattern
-image). Treat all 7 topics as roughly equal priority, adjusted only by the
-textbook-lookup gap above.
+- Each recording carries over the tail end of the *previous* session before
+  starting its own (e.g. the `10-dependency-parsing` recording opens with
+  Chu-Liu-Edmonds and `John saw Mary`; the `12-word-sense-disambiguation`
+  recording opens with multi-head attention before reaching Homonymy). This
+  is normal for a weekly class picking up where it left off, not a labeling
+  error.
+- The `11-encoder-decoder-attention-bert` recording is unusually long (4
+  hours) but the active teaching content stops after ~2 hours 6 minutes, at
+  slide 31 of 81 in the official deck (still on self-attention basics,
+  confirmed via the PowerPoint title bar reading "NLP Session 11 Contextual
+  Embedding by Dr. Chetana Gavankar"). **BERT itself (slides 32-81: MLM,
+  NSP, architecture numbers) is not captured on video in this recording** --
+  the remaining ~2 hours is an idle/empty meeting window. The BERT content
+  in `practice/numericals/post-midsem-worked-examples.md` and the atlas
+  comes from the official slide PDF, not from anything verifiable on the
+  recording -- treat it as slide-sourced, not video-confirmed.
+
+Sessions 1-8 material was left in its original location, since this plan
+does not cover it.
+
+No official previous comprehensive-exam paper was found for sessions 9-16,
+but a marks-by-topic blueprint has since surfaced (see "Exam Question
+Pattern / Marks Blueprint" above) confirming all 7 topics are indeed
+roughly equal priority (6 marks each, or 6 split across a pair), adjusted
+only by the textbook-lookup gap above.
 
 ## 2-Day Schedule
 
@@ -140,6 +200,10 @@ textbook-lookup gap above.
 - [ ] Textbook navigation map entries for Sessions 9, 10, 11, 12 (chapter and
       section, so exam-day lookup is fast rather than a cold search)
 - [ ] Errors logged in `practice/error-log.md` as they come up
+- [ ] (Sessions 1-8 refresh slot, not this plan) Worked numericals for the
+      four confirmed-Problem-type modules worth 10 marks: Vector Semantics
+      (M2), Language Models + Neural LM (M3), POS Tagging (M5), HMM (M6) --
+      see "Exam Question Pattern / Marks Blueprint" above
 
 ## Rules Carried Over
 

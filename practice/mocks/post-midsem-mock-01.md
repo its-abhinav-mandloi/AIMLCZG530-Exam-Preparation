@@ -1,12 +1,17 @@
 # Post-Mid-Sem Mock 01: AIMLCZG530 NLP (Sessions 9-15)
 
-Time: 2 hours
+Time: 2 hours 15 minutes (extended from 2h to cover the added Q8)
 
-Marks: 40
+Marks: 46 (40 original + 6 for Q8, added because Q7 was labelled
+"RAG And Summarization" but its four sub-parts were entirely RAG plus one
+ROUGE-2 calculation -- the extractive taxonomy, LexRank centrality, and MMR
+redundancy material from Session 15 had no question at all, even though
+LexRank is one of the worked examples the professor posed as an exam-style
+exercise)
 
 Conditions: Open book, T1 (Jurafsky & Martin) and T2 (Manning & Schutze)
 publisher copies only -- no personal notes, matching the real Comprehensive
-Exam rule. Questions 6 and 7 (Semantic Web, RAG, Summarization) have no
+Exam rule. Questions 6, 7, and 8 (Semantic Web, RAG, Summarization) have no
 textbook coverage at all (per the course handout, those topics reference
 R1/research papers, not T1/T2) -- treat those as closed-book in practice.
 Show every intermediate value (probabilities, dot products, transition
@@ -17,7 +22,9 @@ notes (see `practice/numericals/post-midsem-worked-examples.md` for the
 source material and full derivations), not an instructor-issued paper. Two
 items below (Q3.1 and Q3.2) reproduce professor exercises verbatim, phrased
 by the professor as exam-style questions -- everything else is a changed
-variant built to test the same skill with different numbers.
+variant built to test the same skill with different numbers. Q8.2's graph
+uses a different topology from the professor's own LexRank example (not
+just relabelled weights) so it is a genuine transfer check, not a replay.
 
 ## Question 1: Parsing -- PCFG Probability [5 marks]
 
@@ -152,11 +159,34 @@ overlap = 100 tokens. How many chunks result? [1]
 500ms, generation = 1900ms. Is there enough budget left for a 380ms
 re-ranking step? Show the arithmetic. [1]
 
-**7.4** Query: "What is a solar panel?" Human 1: "A solar panel converts
-sunlight into electricity." Human 2: "Solar panels generate electricity
-from sunlight." Human 3: "Panels convert sunlight to electric power."
-System: "Solar panels convert sunlight into electricity." Compute
+**7.4** Query: "What is a wind turbine?" Human 1: "A wind turbine converts
+wind energy into electricity." Human 2: "Wind turbines generate
+electricity from wind." Human 3: "Turbines convert wind into electric
+power." System: "Wind turbines convert wind energy into electricity." Compute
 ROUGE-2. [2]
+
+## Question 8: Text Summarization -- Extractive Methods [6 marks]
+*(No textbook lookup available -- answer from memory.)*
+
+**8.1** In one line each: distinguish extractive from abstractive
+summarization, and name the three stages of the extractive summarization
+pipeline in order. **[1.5]**
+
+**8.2** A sentence-similarity graph for LexRank-style centrality has these
+edge weights (undirected):
+```
+S1-S2 = 0.3   S1-S4 = 0.6   S2-S3 = 0.4
+S2-S4 = 0.7   S3-S4 = 0.2   S3-S5 = 0.5   S4-S5 = 0.4
+```
+Compute each sentence's total edge weight and state which sentence is most
+central and would be extracted. **[3]**
+
+**8.3** Sentence A (relevance to query Sim(A,Q) = 0.85) has already been
+selected for the summary. Two candidates remain: Sentence B (Sim(B,Q) =
+0.80, Sim(B,A) = 0.75 -- nearly a duplicate of A) and Sentence C (Sim(C,Q) =
+0.78, Sim(C,A) = 0.30 -- covers different content). Using MMR with lambda =
+0.6, compute the MMR score for B and for C, and state which one gets
+selected next and why B's higher raw relevance does not win. **[1.5]**
 
 ## Marking Discipline
 
