@@ -60,18 +60,23 @@ than passive full-session replay.
 Classification: supplementary learner-created/derived guides. Helpful for
 clarity, but lower authority than official handout and instructor slides.
 
-### Outside Confirmed Mid-Sem Scope
+### Outside Confirmed Mid-Sem Scope (Now In Scope For The Comprehensive Exam)
 
-- `NLP_L9_Companion.pdf`: constituency parsing/PCFG
-- `NLP_L10_Companion.pdf`: dependency parsing
-- `NLP_L11_Companion.pdf`: encoder-decoder, attention, BERT
-- `NLP_L12_Companion.pdf`: word senses/WordNet
-- `NLP_L13_Companion.pdf`: semantic web/knowledge graphs
-- `NLP_L14_Companion.pdf`: RAG
-- `NLP_L15_Companion.pdf`: summarization
+As of 2026-08-26, sessions 9-15 slides/companion notes/recordings were moved
+and renamed into one folder per session under `course-assets/post-midsem/`
+(see `AIMLCZG530_POST_MIDSEM_2DAY_PLAN.md` for the full mapping table and the
+2-day study schedule covering them):
 
-Classification: comprehensive-exam/later-course supplementary material. Do not
-spend the two-day mid-sem budget on these topics.
+- `course-assets/post-midsem/09-parsing/`: constituency parsing/PCFG
+- `course-assets/post-midsem/10-dependency-parsing/`: dependency parsing
+- `course-assets/post-midsem/11-encoder-decoder-attention-bert/`: encoder-decoder, attention, BERT
+- `course-assets/post-midsem/12-word-sense-disambiguation/`: word senses/WordNet
+- `course-assets/post-midsem/13-semantic-web-knowledge-graphs/`: semantic web/knowledge graphs
+- `course-assets/post-midsem/14-retrieval-augmented-generation/`: RAG
+- `course-assets/post-midsem/15-summarization/`: summarization
+
+Classification: comprehensive-exam supplementary material, no longer outside
+scope now that the comprehensive exam (all topics) is the live target.
 
 ## Practice And Papers
 

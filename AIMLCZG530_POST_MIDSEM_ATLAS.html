@@ -1,0 +1,1672 @@
+<title>Post-Midsem Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #F5F6F1; --surface: #FFFFFF; --surface-2: #EAEBE3;
+    --ink: #1C2230; --ink-soft: #5A6270; --border: #D9DBCF;
+    --accent: #A8690E; --accent-strong: #8F5606; --accent-soft: #F3E1C4;
+    --teal: #2F6F6B; --teal-soft: #DCEEEB;
+    --good: #2E7D4F; --good-soft: #DFF0E4;
+    --warn: #B23A2E; --warn-soft: #F6DEDA;
+    --shadow: 0 1px 2px rgba(28,34,48,0.07), 0 6px 16px rgba(28,34,48,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12161D; --surface: #1A2029; --surface-2: #212836;
+      --ink: #E8EAEA; --ink-soft: #9BA5B0; --border: #2E3644;
+      --accent: #E0A34A; --accent-strong: #F0B966; --accent-soft: #3A2E17;
+      --teal: #5FBDB6; --teal-soft: #17302D;
+      --good: #5FCB86; --good-soft: #163325;
+      --warn: #E2695B; --warn-soft: #3A1E1A;
+      --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 10px 28px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12161D; --surface: #1A2029; --surface-2: #212836;
+    --ink: #E8EAEA; --ink-soft: #9BA5B0; --border: #2E3644;
+    --accent: #E0A34A; --accent-strong: #F0B966; --accent-soft: #3A2E17;
+    --teal: #5FBDB6; --teal-soft: #17302D;
+    --good: #5FCB86; --good-soft: #163325;
+    --warn: #E2695B; --warn-soft: #3A1E1A;
+    --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 10px 28px rgba(0,0,0,0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 16px/1.6 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; text-wrap: balance; margin: 0 0 12px; color: var(--ink); }
+  code, .mono { font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace; }
+
+  .app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--surface-2); border-right: 1px solid var(--border);
+    padding: 22px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-family:'Fraunces', serif; font-weight:600; font-size: 19px; padding: 4px 10px; margin-bottom: 6px; }
+  .brand .sub { display:block; font-family:'IBM Plex Mono'; font-weight:400; font-size:11px; color: var(--ink-soft); letter-spacing:.03em; margin-top:2px; }
+  .nav-group-label { font: 600 11px/1 'IBM Plex Mono'; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); padding: 16px 10px 6px; }
+  .nav-btn { display: flex; align-items: baseline; gap: 9px; width: 100%; text-align: left;
+    padding: 9px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+    color: var(--ink-soft); font: 500 13.5px/1.3 'IBM Plex Sans'; cursor: pointer; margin-bottom: 2px; }
+  .nav-btn:hover { background: var(--surface); }
+  .nav-btn .num { font-family:'IBM Plex Mono'; font-size: 11px; color: var(--ink-soft); min-width: 18px; }
+  .nav-btn[aria-current="true"] { background: var(--surface); border-color: var(--border); color: var(--ink); box-shadow: var(--shadow); }
+  .nav-btn[aria-current="true"] .num { color: var(--accent); font-weight: 600; }
+  .nav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .content { padding: 44px clamp(20px, 4vw, 68px) 90px; max-width: 1000px; }
+  .topic-panel { display: none; }
+  .topic-panel.active { display: block; }
+
+  .eyebrow { display:flex; align-items:center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    font: 600 11px/1.1 'IBM Plex Mono'; text-transform: uppercase; letter-spacing: .04em; }
+  .pill.lookup { background: var(--teal-soft); color: var(--teal); }
+  .pill.memorize { background: var(--warn-soft); color: var(--warn); }
+  .pill.session { background: var(--accent-soft); color: var(--accent-strong); }
+
+  .topic-panel h2 { font-size: 30px; margin-bottom: 4px; }
+  .intro { font-size: 16.5px; max-width: 66ch; margin: 10px 0 28px; }
+  .intro strong { color: var(--accent-strong); }
+
+  .step-label { font: 600 11px/1 'IBM Plex Mono'; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--ink-soft); margin: 30px 0 10px; display: block; }
+
+  figure { margin: 0 0 26px; padding: 18px 20px 14px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow-x: auto; }
+  figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; color: var(--ink); }
+  figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+  /* ---- step-through controls ---- */
+  .stepped [data-step], .stepped [data-step-only] { transition: opacity .28s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .stepped [data-step], .stepped [data-step-only] { transition: none; }
+  }
+  .stepper { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .stepper button { font: 600 13px/1 'IBM Plex Sans'; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-strong); cursor: pointer; }
+  .stepper button:hover:not(:disabled) { background: var(--accent); color: var(--surface); }
+  .stepper button:disabled { opacity: .38; cursor: default; }
+  .stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stepper .step-reset { border-color: var(--border); background: transparent; color: var(--ink-soft); }
+  .step-readout { font: 600 12px/1 'IBM Plex Mono'; color: var(--ink-soft);
+    letter-spacing: .04em; min-width: 84px; font-variant-numeric: tabular-nums; }
+  .predict { font-size: 12.5px; color: var(--accent-strong); font-weight: 600; margin-left: auto; }
+  .step-note { font-size: 14px; margin: 12px 0 0; padding: 11px 14px; background: var(--surface-2);
+    border-radius: 8px; border-left: 3px solid var(--accent); }
+  .step-note code { font-size: 12.5px; }
+
+  .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin: 0 0 24px; box-shadow: var(--shadow); }
+  .panel-box h3 { font: 600 15px/1.3 'IBM Plex Sans'; text-transform: uppercase; letter-spacing:.03em; color: var(--ink-soft); margin-bottom: 12px; }
+  .panel-box pre, .reveal pre { margin: 10px 0; padding: 12px 14px; background: var(--surface-2);
+    border-radius: 8px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  .panel-box table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  .panel-box th, .panel-box td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  .panel-box th { background: var(--surface-2); font-weight: 600; }
+  .panel-box ol, .panel-box ul { margin: 8px 0; padding-left: 22px; }
+  .panel-box li { margin-bottom: 9px; }
+
+  .practice { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin: 0 0 30px; }
+  .practice h3 { font: 700 13px/1.3 'IBM Plex Sans'; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--accent-strong); margin: 0 0 10px; }
+  .practice p { margin: 0 0 10px; }
+  .practice figure { background: var(--surface); margin: 14px 0; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--accent-strong); list-style: none;
+    display: inline-flex; align-items:center; gap:6px; padding: 6px 0; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "\25B8"; display:inline-block; transition: transform .15s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details .reveal { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--accent); font-size: 14.5px; }
+  details .reveal pre { background: var(--surface); }
+
+  .lookup-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14.5px; }
+  .lookup-table th, .lookup-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+  .lookup-table th { background: var(--surface-2); }
+  .yes { color: var(--good); font-weight: 600; }
+  .no { color: var(--warn); font-weight: 600; }
+
+  .callout { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 18px 0; font-size: 14.5px; }
+  .callout strong { color: var(--warn); }
+  .callout.good { border-left-color: var(--good); background: var(--good-soft); }
+  .callout.good strong { color: var(--good); }
+
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 10px 12px; }
+    .brand, .nav-group-label { display: none; }
+    .nav-btn { white-space: nowrap; }
+    .content { padding: 28px 18px 70px; }
+    .predict { margin-left: 0; flex-basis: 100%; }
+  }
+</style>
+
+<div class="app">
+  <nav class="sidebar" aria-label="Topics">
+    <div class="brand">Post-Midsem Atlas<span class="sub">AIMLCZG530 &middot; sessions 9&ndash;15</span></div>
+    <div class="nav-group-label">Before you start</div>
+    <button class="nav-btn" data-target="strategy" aria-current="true"><span class="num">00</span>Exam strategy</button>
+    <button class="nav-btn" data-target="method"><span class="num">&#9733;</span>How to study</button>
+    <div class="nav-group-label">Topics</div>
+    <button class="nav-btn" data-target="s09"><span class="num">09</span>Parsing</button>
+    <button class="nav-btn" data-target="s10"><span class="num">10</span>Dependency parsing</button>
+    <button class="nav-btn" data-target="s11"><span class="num">11</span>Attention &amp; BERT</button>
+    <button class="nav-btn" data-target="s12"><span class="num">12</span>Word senses</button>
+    <button class="nav-btn" data-target="s13"><span class="num">13</span>Knowledge graphs</button>
+    <button class="nav-btn" data-target="s14"><span class="num">14</span>RAG</button>
+    <button class="nav-btn" data-target="s15"><span class="num">15</span>Summarization</button>
+  </nav>
+
+  <main class="content">
+
+    <!-- ============ STRATEGY ============ -->
+    <section class="topic-panel active" id="panel-strategy">
+      <div class="eyebrow"><span class="pill session">Read first</span></div>
+      <h2>How to actually use "open book"</h2>
+      <p class="intro">The Comprehensive Exam is open book &mdash; but the handout defines that narrowly: <strong>publisher copies of T1 (Jurafsky &amp; Martin) and T2 (Manning &amp; Sch&uuml;tze) only.</strong> No personal notes, no printed slides, no companion PDFs.</p>
+
+      <div class="callout">
+        <strong>Important:</strong> the file in your "Open book allowed" folder
+        (<code>3_NLP_NaturalLanguageProcessing.pdf</code>, 936 pages) is <strong>not</strong> the T1/T2
+        textbook &mdash; it is a merged bundle of the professor's own slide decks for all 16 sessions,
+        generated 2026-08-17. Excellent for <em>study</em>; it will not satisfy the exam's open-book
+        rule. Bring an actual printed T1/T2 copy, tabbed by chapter in advance.
+      </div>
+
+      <figure role="img" aria-label="Split diagram showing sessions 9 to 12 have a textbook chapter to fall back on during the exam while sessions 13 to 15 have no textbook coverage at all and must be recalled from memory">
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg">
+          <text x="20" y="24" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="var(--teal)">CAN look it up mid-exam</text>
+          <g font-family="IBM Plex Mono" font-size="12">
+            <rect x="20" y="38" width="150" height="40" rx="8" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="95" y="56" text-anchor="middle" fill="var(--teal)">S9 Parsing</text>
+            <text x="95" y="70" text-anchor="middle" fill="var(--teal)" font-size="10">T1 Ch.14 / T2 Ch.3</text>
+            <rect x="185" y="38" width="150" height="40" rx="8" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="260" y="56" text-anchor="middle" fill="var(--teal)">S10 Dependency</text>
+            <text x="260" y="70" text-anchor="middle" fill="var(--teal)" font-size="10">T1 Ch.19</text>
+            <rect x="350" y="38" width="150" height="40" rx="8" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="425" y="56" text-anchor="middle" fill="var(--teal)">S11 Attention</text>
+            <text x="425" y="70" text-anchor="middle" fill="var(--teal)" font-size="10">T1 Ch.10</text>
+            <rect x="515" y="38" width="150" height="40" rx="8" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="590" y="56" text-anchor="middle" fill="var(--teal)">S12 Word senses</text>
+            <text x="590" y="70" text-anchor="middle" fill="var(--teal)" font-size="10">T1 Ch.15</text>
+          </g>
+          <text x="20" y="112" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">Study time here &rarr; drill the <tspan font-weight="600">procedure</tspan>. The book holds the formula; it will not walk you through a CKY fill under time pressure.</text>
+
+          <line x1="20" y1="140" x2="740" y2="140" stroke="currentColor" stroke-width="0.6" opacity="0.3"/>
+
+          <text x="20" y="172" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="var(--warn)">NO textbook exists &mdash; recall from memory only</text>
+          <g font-family="IBM Plex Mono" font-size="12">
+            <rect x="20" y="186" width="215" height="42" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-dasharray="5,3"/>
+            <text x="127" y="205" text-anchor="middle" fill="var(--warn)">S13 Semantic Web / KG</text>
+            <text x="127" y="219" text-anchor="middle" fill="var(--warn)" font-size="10">R1 + papers &mdash; not permitted</text>
+            <rect x="250" y="186" width="215" height="42" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-dasharray="5,3"/>
+            <text x="357" y="205" text-anchor="middle" fill="var(--warn)">S14 RAG</text>
+            <text x="357" y="219" text-anchor="middle" fill="var(--warn)" font-size="10">papers only &mdash; not permitted</text>
+            <rect x="480" y="186" width="215" height="42" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-dasharray="5,3"/>
+            <text x="587" y="205" text-anchor="middle" fill="var(--warn)">S15 Summarization</text>
+            <text x="587" y="219" text-anchor="middle" fill="var(--warn)" font-size="10">papers only &mdash; not permitted</text>
+          </g>
+          <text x="20" y="262" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">No safety net. Every formula, framework and named model here has to come out of your head.</text>
+          <text x="20" y="284" font-family="IBM Plex Sans" font-size="11.5" fill="var(--warn)" font-weight="600">Ironically these are the "easy" topics &mdash; which is exactly why they are the dangerous ones.</text>
+        </svg>
+        <figcaption>The dashed borders mark topics with no exam-day fallback. Weight your revision toward them, not away from them.</figcaption>
+      </figure>
+
+      <div class="panel-box">
+        <h3>Two-day route</h3>
+        <table class="lookup-table">
+          <thead><tr><th>Day</th><th>Sessions</th><th>Mode</th></tr></thead>
+          <tbody>
+            <tr><td>Day 1</td><td>9 Parsing &middot; 10 Dependency &middot; 11 Attention/BERT</td><td>Drill procedures &mdash; these are the heavy numericals</td></tr>
+            <tr><td>Day 2</td><td>12 WSD &middot; 13 KG &middot; 14 RAG &middot; 15 Summarization</td><td>12 = procedure; 13&ndash;15 = active recall, no lookup</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ METHOD ============ -->
+    <section class="topic-panel" id="panel-method">
+      <div class="eyebrow"><span class="pill session">Method</span></div>
+      <h2>Learning this for maximum marks</h2>
+      <p class="intro">You have two days and you are starting from zero on seven topics. The difference between a pass and a strong score here is <strong>not how much you read</strong> &mdash; it is how much you can reproduce on a blank page under time pressure. Everything below is arranged around that one fact.</p>
+
+      <figure role="img" aria-label="The study loop showing four stages: read the explanation once, close everything and reproduce it on a blank page, check what was missed, then redo the numerical by hand, with an arrow indicating you only move to the next topic after a clean unaided attempt">
+        <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="lp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <g font-family="IBM Plex Sans" font-size="12">
+            <rect x="20" y="70" width="150" height="58" rx="9" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="95" y="94" text-anchor="middle" fill="currentColor" font-weight="600">1. Read once</text>
+            <text x="95" y="112" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">the panel + diagram</text>
+
+            <rect x="205" y="70" width="150" height="58" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="280" y="94" text-anchor="middle" fill="var(--accent-strong)" font-weight="600">2. Blank page</text>
+            <text x="280" y="112" text-anchor="middle" fill="var(--accent-strong)" font-size="10.5">reproduce from memory</text>
+
+            <rect x="390" y="70" width="150" height="58" rx="9" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="465" y="94" text-anchor="middle" fill="currentColor" font-weight="600">3. Check the gap</text>
+            <text x="465" y="112" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">what did you miss?</text>
+
+            <rect x="575" y="70" width="165" height="58" rx="9" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.8"/>
+            <text x="657" y="94" text-anchor="middle" fill="var(--good)" font-weight="600">4. Redo by hand</text>
+            <text x="657" y="112" text-anchor="middle" fill="var(--good)" font-size="10.5">the numerical, no peeking</text>
+          </g>
+          <g stroke="currentColor" fill="none" stroke-width="1.4">
+            <path d="M172,99 L201,99" marker-end="url(#lp)"/>
+            <path d="M357,99 L386,99" marker-end="url(#lp)"/>
+            <path d="M542,99 L571,99" marker-end="url(#lp)"/>
+          </g>
+          <path d="M657,132 L657,170 L280,170 L280,132" stroke="var(--warn)" fill="none" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#lp)"/>
+          <text x="468" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="var(--warn)" font-weight="600">got it wrong? &rarr; back to the blank page, same topic</text>
+
+          <text x="20" y="222" font-family="IBM Plex Sans" font-size="12.5" fill="currentColor"><tspan font-weight="600">Move on only after one clean unaided attempt.</tspan> Re-reading a solved example feels productive and builds almost nothing.</text>
+          <text x="20" y="242" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">Roughly 30&ndash;35 min per topic gets you through all seven with time left for a second pass on the weak ones.</text>
+        </svg>
+        <figcaption>Stage 2 is the one people skip, and it is the only stage that actually builds exam-day recall.</figcaption>
+      </figure>
+
+      <div class="panel-box">
+        <h3>The five rules that earn the most marks</h3>
+        <ol>
+          <li><strong>Test yourself before you feel ready.</strong> Recall attempts strengthen memory far more than re-reading, and failing an attempt is not wasted &mdash; it is what makes the correction stick. Use each panel's practice question <em>before</em> opening the answer, every time.</li>
+          <li><strong>Work every numerical with a pen.</strong> These topics are tested procedurally: a CKY fill, an arc-eager trace, a ROUGE fraction. Watching one being solved builds recognition, not the ability to execute one at speed. Recognition is worth zero marks.</li>
+          <li><strong>Spend your memory budget on sessions 13&ndash;15.</strong> They are conceptually the easiest and carry the most risk, because no permitted book contains them. Sessions 9&ndash;12 have T1 as a backstop; these three have nothing.</li>
+          <li><strong>Revisit Day 1 topics briefly on Day 2 morning.</strong> Fifteen minutes of blank-page recall across Parsing / Dependency / Attention will hold them far better than the extra hour spent on them the day before. Spacing beats cramming even across a single day.</li>
+          <li><strong>Prioritise the professor's own exercises.</strong> The two "John saw Mary" problems in Session 10 are already written in exam-question form. Material a lecturer builds into a slide is materially more likely to reappear than anything you or I invent.</li>
+        </ol>
+      </div>
+
+      <div class="panel-box">
+        <h3>How to write an answer so it scores</h3>
+        <p>Numerical questions almost always award partial credit. A wrong final number with correct visible working still earns most of the marks; a bare correct number with no working can lose them.</p>
+        <pre>1. State the formula          "ROUGE-2 = matched bigrams / total reference bigrams"
+2. Show the substitution      "= (2 + 1 + 2) / (6 + 5 + 5)"
+3. Show intermediate values   "= 5 / 16"
+4. Give the final answer      "= 0.3125"
+5. One line of interpretation "31% bigram overlap - low, partly because ROUGE
+                               penalises the synonym 'panels' vs 'panel'."</pre>
+        <p style="margin-top:10px">That last line costs ten seconds and is often what separates a full-mark answer from a nearly-full one, because it demonstrates you understand the number rather than just producing it.</p>
+      </div>
+
+      <div class="callout good">
+        <strong>On animations:</strong> yes &mdash; but the kind you <em>control</em>, not the kind that plays at you.
+        The four algorithm diagrams in this atlas (CKY fill, arc-eager trace, Chu-Liu-Edmonds, self-attention)
+        now have <strong>Next / Previous</strong> step controls. Use them this way: read the step note,
+        <em>predict out loud what the next step will be</em>, then click. That prediction step turns a passive
+        animation into a retrieval attempt, which is what actually builds memory. Autoplaying animation tends to
+        produce a comfortable feeling of understanding without the recall strength to back it &mdash; the
+        stepping-plus-predicting version avoids exactly that trap.
+      </div>
+
+      <div class="panel-box">
+        <h3>A realistic two-day timetable</h3>
+        <table class="lookup-table">
+          <thead><tr><th>Block</th><th>What</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td>Day 1 &middot; 1</td><td>Session 9 Parsing</td><td>Step the CKY diagram, then fill a full chart by hand</td></tr>
+            <tr><td>Day 1 &middot; 2</td><td>Session 10 Dependency</td><td>Step both mechanisms; do both professor exercises unaided</td></tr>
+            <tr><td>Day 1 &middot; 3</td><td>Session 11 Attention/BERT</td><td>Step self-attention; compute Output&#8322; yourself; recite BERT numbers</td></tr>
+            <tr><td>Day 2 &middot; 0</td><td>Recall sweep</td><td>15 min blank page on yesterday's three &mdash; no notes open</td></tr>
+            <tr><td>Day 2 &middot; 1</td><td>Session 12 WSD</td><td>Lesk + Naive Bayes by hand</td></tr>
+            <tr><td>Day 2 &middot; 2</td><td>Sessions 13, 14, 15</td><td>Heaviest recall load &mdash; write the formulas from memory twice</td></tr>
+            <tr><td>Day 2 &middot; 3</td><td>Mock paper</td><td><code>practice/mocks/post-midsem-mock-01.md</code>, timed, closed answers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ SESSION 9 ============ -->
+    <section class="topic-panel" id="panel-s09">
+      <div class="eyebrow"><span class="pill session">Session 09</span><span class="pill lookup">Lookup: T1 Ch.14 &middot; T2 Ch.3</span></div>
+      <h2>Parsing</h2>
+      <p class="intro">A parser works out which words group into phrases, and which phrase attaches to which. The same sentence can often be grouped more than one way. A <strong>PCFG</strong> gives every grammar rule a probability, so the parser can compute how likely each structure is and prefer the best. <strong>CKY</strong> is the bottom-up algorithm that solves every short span first, then combines them into longer spans until the whole sentence is covered.</p>
+
+      <span class="step-label">Concept &mdash; why probabilities are needed</span>
+      <figure role="img" aria-label="Two parse structures for astronomers saw stars with ears, showing the prepositional phrase attaching inside the noun phrase in one reading and to the verb phrase in the other, with the noun phrase reading scoring higher probability">
+        <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg">
+          <text x="20" y="18" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="currentColor">Option A &mdash; "with ears" attaches inside the NP (the stars possess ears)</text>
+          <g font-family="IBM Plex Mono" font-size="12.5">
+            <text x="70" y="45" text-anchor="middle" fill="currentColor">astronomers</text>
+            <text x="170" y="45" text-anchor="middle" fill="currentColor">saw</text>
+            <text x="270" y="45" text-anchor="middle" fill="currentColor">stars</text>
+            <text x="370" y="45" text-anchor="middle" fill="currentColor">with</text>
+            <text x="470" y="45" text-anchor="middle" fill="currentColor">ears</text>
+          </g>
+          <g stroke="currentColor" fill="none" stroke-width="1.4" opacity="0.85">
+            <path d="M335,55 L335,62 L505,62 L505,55"/>
+            <path d="M235,76 L235,83 L505,83 L505,76"/>
+            <path d="M135,97 L135,104 L505,104 L505,97"/>
+            <path d="M35,118 L35,125 L505,125 L505,118"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">
+            <text x="415" y="74">PP</text><text x="365" y="95">NP</text>
+            <text x="315" y="116">VP</text><text x="265" y="137">S</text>
+          </g>
+          <text x="35" y="160" font-family="IBM Plex Sans" font-size="13" fill="var(--good)" font-weight="700">P = 0.0009072 &nbsp;&larr;&nbsp;higher</text>
+
+          <line x1="0" y1="190" x2="560" y2="190" stroke="currentColor" stroke-width="0.6" opacity="0.3"/>
+
+          <text x="20" y="222" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="currentColor">Option B &mdash; "with ears" attaches to the VP (ears used as instrument)</text>
+          <g font-family="IBM Plex Mono" font-size="12.5">
+            <text x="70" y="249" text-anchor="middle" fill="currentColor">astronomers</text>
+            <text x="170" y="249" text-anchor="middle" fill="currentColor">saw</text>
+            <text x="270" y="249" text-anchor="middle" fill="currentColor">stars</text>
+            <text x="370" y="249" text-anchor="middle" fill="currentColor">with</text>
+            <text x="470" y="249" text-anchor="middle" fill="currentColor">ears</text>
+          </g>
+          <g stroke="currentColor" fill="none" stroke-width="1.4" opacity="0.85">
+            <path d="M135,259 L135,266 L305,266 L305,259"/>
+            <path d="M335,259 L335,266 L505,266 L505,259"/>
+            <path d="M135,280 L135,287 L505,287 L505,280"/>
+            <path d="M35,301 L35,308 L505,308 L505,301"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">
+            <text x="205" y="278">VP</text><text x="405" y="278">PP</text>
+            <text x="300" y="299">VP</text><text x="265" y="320">S</text>
+          </g>
+          <text x="35" y="343" font-family="IBM Plex Sans" font-size="13" fill="var(--ink-soft)">P = 0.0006804 &nbsp;&mdash;&nbsp;lower</text>
+          <text x="20" y="384" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-soft)">Identical grammar and rule probabilities. The only difference is which bracket "with ears" nests inside.</text>
+        </svg>
+        <figcaption>Real professor example. Both trees are grammatically legal &mdash; only the probabilities separate them.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; step through a CKY fill</span>
+      <figure class="stepped" data-steps="5" role="img" aria-label="Triangular CKY chart for the sentence the flight includes a meal, built up step by step from single-word cells through two-word and three-word spans to the full sentence cell, with arrows showing which pairs of cells combine">
+        <svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ck" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+
+          <text x="20" y="20" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-soft)">Read bottom-up: every cell is built from two smaller cells directly below it.</text>
+
+          <g data-step="5">
+            <rect x="234" y="46" width="92" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="280" y="63" text-anchor="middle" font-family="IBM Plex Mono" font-size="12.5" font-weight="600" fill="var(--accent-strong)">S</text>
+            <text x="280" y="78" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--accent-strong)">2.304e-8</text>
+          </g>
+
+          <g data-step="1">
+            <rect x="184" y="110" width="92" height="40" rx="6" fill="none" stroke="currentColor" stroke-dasharray="3,3" opacity="0.3"/>
+            <rect x="284" y="110" width="92" height="40" rx="6" fill="none" stroke="currentColor" stroke-dasharray="3,3" opacity="0.3"/>
+            <rect x="134" y="174" width="92" height="40" rx="6" fill="none" stroke="currentColor" stroke-dasharray="3,3" opacity="0.3"/>
+            <rect x="234" y="174" width="92" height="40" rx="6" fill="none" stroke="currentColor" stroke-dasharray="3,3" opacity="0.3"/>
+            <rect x="184" y="238" width="92" height="40" rx="6" fill="none" stroke="currentColor" stroke-dasharray="3,3" opacity="0.3"/>
+            <rect x="284" y="238" width="92" height="40" rx="6" fill="none" stroke="currentColor" stroke-dasharray="3,3" opacity="0.3"/>
+          </g>
+
+          <g data-step="4">
+            <rect x="334" y="174" width="92" height="40" rx="6" fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.6"/>
+            <text x="380" y="191" text-anchor="middle" font-family="IBM Plex Mono" font-size="12.5" fill="var(--teal)">VP</text>
+            <text x="380" y="206" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--teal)">.000012</text>
+          </g>
+
+          <g data-step="2">
+            <rect x="84" y="238" width="92" height="40" rx="6" fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.6"/>
+            <text x="130" y="255" text-anchor="middle" font-family="IBM Plex Mono" font-size="12.5" fill="var(--teal)">NP</text>
+            <text x="130" y="270" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--teal)">.0024</text>
+          </g>
+
+          <g data-step="3">
+            <rect x="384" y="238" width="92" height="40" rx="6" fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.6"/>
+            <text x="430" y="255" text-anchor="middle" font-family="IBM Plex Mono" font-size="12.5" fill="var(--teal)">NP</text>
+            <text x="430" y="270" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--teal)">.0012</text>
+          </g>
+
+          <g data-step="1" font-family="IBM Plex Mono" font-size="12">
+            <rect x="34" y="302" width="92" height="38" rx="6" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="80" y="318" text-anchor="middle" fill="currentColor">Det</text><text x="80" y="332" text-anchor="middle" font-size="10" fill="var(--ink-soft)">.4</text>
+            <rect x="134" y="302" width="92" height="38" rx="6" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="180" y="318" text-anchor="middle" fill="currentColor">N</text><text x="180" y="332" text-anchor="middle" font-size="10" fill="var(--ink-soft)">.02</text>
+            <rect x="234" y="302" width="92" height="38" rx="6" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="280" y="318" text-anchor="middle" fill="currentColor">V</text><text x="280" y="332" text-anchor="middle" font-size="10" fill="var(--ink-soft)">.05</text>
+            <rect x="334" y="302" width="92" height="38" rx="6" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="380" y="318" text-anchor="middle" fill="currentColor">Det</text><text x="380" y="332" text-anchor="middle" font-size="10" fill="var(--ink-soft)">.4</text>
+            <rect x="434" y="302" width="92" height="38" rx="6" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="480" y="318" text-anchor="middle" fill="currentColor">N</text><text x="480" y="332" text-anchor="middle" font-size="10" fill="var(--ink-soft)">.01</text>
+          </g>
+
+          <g font-family="IBM Plex Mono" font-size="12.5" fill="var(--ink-soft)">
+            <text x="80" y="362" text-anchor="middle">The</text>
+            <text x="180" y="362" text-anchor="middle">flight</text>
+            <text x="280" y="362" text-anchor="middle">includes</text>
+            <text x="380" y="362" text-anchor="middle">a</text>
+            <text x="480" y="362" text-anchor="middle">meal</text>
+          </g>
+
+          <g stroke="var(--accent)" fill="none" stroke-width="1.3" opacity="0.85">
+            <g data-step="2">
+              <path d="M80,302 L118,278" marker-end="url(#ck)"/>
+              <path d="M180,302 L142,278" marker-end="url(#ck)"/>
+            </g>
+            <g data-step="3">
+              <path d="M380,302 L418,278" marker-end="url(#ck)"/>
+              <path d="M480,302 L442,278" marker-end="url(#ck)"/>
+            </g>
+            <g data-step="4">
+              <path d="M280,302 L368,214" marker-end="url(#ck)"/>
+              <path d="M430,238 L392,214" marker-end="url(#ck)"/>
+            </g>
+            <g data-step="5">
+              <path d="M130,238 L268,86" marker-end="url(#ck)"/>
+              <path d="M380,174 L292,86" marker-end="url(#ck)"/>
+            </g>
+          </g>
+
+          <text x="20" y="394" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">Dashed cells were checked but no rule applied &mdash; you still visit them.</text>
+          <text x="20" y="412" font-family="IBM Plex Mono" font-size="11" fill="var(--accent-strong)" data-step="5">S = NP[0,2] &times; VP[2,5] &times; P(S&rarr;NP VP) = .0024 &times; .000012 &times; .8</text>
+        </svg>
+        <div class="stepper">
+          <button class="step-prev" type="button">&larr; Prev</button>
+          <span class="step-readout">Step 1 / 5</span>
+          <button class="step-next" type="button">Next &rarr;</button>
+          <button class="step-reset" type="button">Reset</button>
+          <span class="predict">Predict the next cell before you click.</span>
+        </div>
+        <p class="step-note" data-step-note="1">Fill every single-word cell from the lexicon: <code>the</code>&rarr;Det .4, <code>flight</code>&rarr;N .02, <code>includes</code>&rarr;V .05, <code>a</code>&rarr;Det .4, <code>meal</code>&rarr;N .01. Nothing is combined yet.</p>
+        <p class="step-note" data-step-note="2" hidden>Combine Det[0,1] and N[1,2]. The rule <code>NP&rarr;Det N [.30]</code> applies, so NP[0,2] = .4 &times; .02 &times; .3 = <strong>.0024</strong>. Multiply the two children by the rule probability &mdash; that is the whole operation.</p>
+        <p class="step-note" data-step-note="3" hidden>Same rule on the other side: Det[3,4] and N[4,5] give NP[3,5] = .4 &times; .01 &times; .3 = <strong>.0012</strong>.</p>
+        <p class="step-note" data-step-note="4" hidden>Now a longer span. V[2,3] combines with the NP you just built at [3,5] using <code>VP&rarr;V NP [.20]</code>: .05 &times; .0012 &times; .2 = <strong>.000012</strong>. Note it reuses a cell, not raw words &mdash; this is why CKY works bottom-up.</p>
+        <p class="step-note" data-step-note="5" hidden>Finally NP[0,2] and VP[2,5] combine under <code>S&rarr;NP VP [.80]</code>: .0024 &times; .000012 &times; .8 = <strong>2.304e-8</strong>. The chart is complete and the top cell holds the best parse probability.</p>
+        <figcaption>The numbers that were once a static table, now showing the actual data flow: two cells below combine into one cell above, all the way to S.</figcaption>
+      </figure>
+
+      <div class="practice">
+        <h3>Practice question &mdash; PCFG attachment</h3>
+        <p>Grammar: <code>S&rarr;NP VP [1.0], VP&rarr;V NP [.7], VP&rarr;VP PP [.3], NP&rarr;NP PP [.4], PP&rarr;P NP [1.0], P&rarr;"with" [1.0], V&rarr;"saw" [1.0], NP&rarr;"hunters" [.12], NP&rarr;"wolves" [.15], NP&rarr;"guns" [.09]</code></p>
+        <p>Compute both parse probabilities for <strong>"hunters saw wolves with guns"</strong> and state which attachment wins.</p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal">
+            <figure role="img" aria-label="Side by side computation of the two parse probabilities for hunters saw wolves with guns, with the noun phrase attachment reading scoring higher at 0.0004536 versus 0.0003402">
+              <svg viewBox="0 0 660 260" xmlns="http://www.w3.org/2000/svg">
+                <text x="16" y="20" font-family="IBM Plex Sans" font-size="12.5" font-weight="600" fill="var(--ink-soft)">Tree A &mdash; VP-attachment (guns = instrument)</text>
+                <g font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">
+                  <text x="26" y="44">inner VP = V &times; NP(wolves) &times; .7 = 1.0 &times; .15 &times; .7 = .105</text>
+                  <text x="26" y="63">PP = P &times; NP(guns) &times; 1.0 = 1.0 &times; .09 = .09</text>
+                  <text x="26" y="82">VP = .105 &times; .09 &times; .3 = .002835</text>
+                  <text x="26" y="101">S = .12 &times; .002835 =</text>
+                  <text x="196" y="101" fill="var(--ink-soft)" font-weight="600">0.0003402</text>
+                </g>
+                <line x1="16" y1="122" x2="644" y2="122" stroke="currentColor" opacity="0.25"/>
+                <text x="16" y="148" font-family="IBM Plex Sans" font-size="12.5" font-weight="600" fill="var(--good)">Tree B &mdash; NP-attachment ("wolves with guns")</text>
+                <g font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">
+                  <text x="26" y="172">NP = NP(wolves) &times; PP &times; .4 = .15 &times; .09 &times; .4 = .0054</text>
+                  <text x="26" y="191">VP = V &times; .0054 &times; .7 = .00378</text>
+                  <text x="26" y="210">S = .12 &times; .00378 =</text>
+                  <text x="186" y="210" fill="var(--good)" font-weight="700">0.0004536</text>
+                </g>
+                <text x="16" y="242" font-family="IBM Plex Sans" font-size="12.5" fill="var(--good)" font-weight="600">Tree B wins &mdash; the wolves possess the guns. Same pattern as astronomers/ears.</text>
+              </svg>
+              <figcaption>Both trees use identical leaf probabilities; the difference comes entirely from which rule (.3 vs .4/.7) applies where.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ SESSION 10 ============ -->
+    <section class="topic-panel" id="panel-s10">
+      <div class="eyebrow"><span class="pill session">Session 10</span><span class="pill lookup">Lookup: T1 Ch.19</span></div>
+      <h2>Dependency Parsing</h2>
+      <p class="intro">Instead of nested phrase brackets, dependency parsing draws one arrow from every word to the single word it depends on (its <strong>head</strong>). A transition-based parser builds these arrows one at a time using a <strong>stack</strong> of words being worked on and a <strong>buffer</strong> of words not yet reached, choosing at each step between Shift, Left-Arc, Right-Arc and Reduce.</p>
+
+      <span class="step-label">Concept &mdash; what the output looks like</span>
+      <figure role="img" aria-label="Dependency arcs for the sentence He sent her a letter, with arrows from each head word to its dependent labelled subject, indirect object, determiner, direct object and punctuation">
+        <svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="dp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+          </defs>
+          <g font-family="IBM Plex Mono" font-size="14" fill="currentColor">
+            <text x="50" y="205" text-anchor="middle">He</text>
+            <text x="136" y="205" text-anchor="middle">sent</text>
+            <text x="222" y="205" text-anchor="middle">her</text>
+            <text x="308" y="205" text-anchor="middle">a</text>
+            <text x="394" y="205" text-anchor="middle">letter</text>
+            <text x="480" y="205" text-anchor="middle">.</text>
+          </g>
+          <g stroke="var(--teal)" fill="none" stroke-width="1.6">
+            <path d="M136,190 Q93,152 50,190" marker-end="url(#dp1)"/>
+            <path d="M136,190 Q179,152 222,190" marker-end="url(#dp1)"/>
+            <path d="M394,190 Q351,152 308,190" marker-end="url(#dp1)"/>
+            <path d="M136,190 Q265,108 394,190" marker-end="url(#dp1)"/>
+            <path d="M136,190 Q308,88 480,190" marker-end="url(#dp1)"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="11" fill="var(--ink-soft)">
+            <text x="93" y="147" text-anchor="middle">SBJ</text>
+            <text x="179" y="147" text-anchor="middle">IOBJ</text>
+            <text x="351" y="147" text-anchor="middle">DET</text>
+            <text x="265" y="103" text-anchor="middle">DOBJ</text>
+            <text x="308" y="83" text-anchor="middle">PUNC</text>
+          </g>
+          <text x="20" y="26" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">Every word gets exactly one incoming arrow. "sent" is the root and takes none.</text>
+        </svg>
+        <figcaption>Arcs point head &rarr; dependent. Longer-distance relations arc higher so they don't collide.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; step through the stack/buffer machine</span>
+      <figure class="stepped" data-steps="11" role="img" aria-label="Arc-eager parsing trace revealed step by step, showing stack and buffer contents across eleven configurations for the sentence He sent her a letter, with the arc produced at each step">
+        <svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg">
+          <text x="14" y="18" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="var(--ink-soft)">ACTION</text>
+          <text x="90" y="18" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="var(--ink-soft)">STACK</text>
+          <text x="330" y="18" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="var(--ink-soft)">BUFFER</text>
+          <text x="590" y="18" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="var(--ink-soft)">ARC ADDED</text>
+          <line x1="14" y1="26" x2="706" y2="26" stroke="currentColor" opacity="0.3"/>
+
+          <g font-family="IBM Plex Mono" font-size="11.5">
+            <g data-step="1">
+              <text x="14" y="48" fill="var(--ink-soft)">init</text>
+              <rect x="90" y="36" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="49" fill="var(--ink-soft)">[ ]</text>
+              <rect x="330" y="36" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="49" fill="currentColor">He sent her a letter .</text>
+            </g>
+            <g data-step="2">
+              <text x="14" y="76" fill="var(--teal)" font-weight="600">SH</text>
+              <rect x="90" y="64" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="77" fill="currentColor">He</text>
+              <rect x="330" y="64" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="77" fill="currentColor">sent her a letter .</text>
+            </g>
+            <g data-step="3">
+              <text x="14" y="104" fill="var(--accent-strong)" font-weight="600">LA</text>
+              <rect x="90" y="92" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="105" fill="var(--ink-soft)">[ ]</text>
+              <rect x="330" y="92" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="105" fill="currentColor">sent her a letter .</text>
+              <text x="590" y="105" fill="var(--accent-strong)">He &larr;SBJ&mdash; sent</text>
+            </g>
+            <g data-step="4">
+              <text x="14" y="132" fill="var(--teal)" font-weight="600">SH</text>
+              <rect x="90" y="120" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="133" fill="currentColor">sent</text>
+              <rect x="330" y="120" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="133" fill="currentColor">her a letter .</text>
+            </g>
+            <g data-step="5">
+              <text x="14" y="160" fill="var(--accent-strong)" font-weight="600">RA</text>
+              <rect x="90" y="148" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="161" fill="currentColor">sent her</text>
+              <rect x="330" y="148" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="161" fill="currentColor">a letter .</text>
+              <text x="590" y="161" fill="var(--accent-strong)">sent &mdash;IOBJ&rarr; her</text>
+            </g>
+            <g data-step="6">
+              <text x="14" y="188" fill="var(--teal)" font-weight="600">SH</text>
+              <rect x="90" y="176" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="189" fill="currentColor">sent her a</text>
+              <rect x="330" y="176" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="189" fill="currentColor">letter .</text>
+            </g>
+            <g data-step="7">
+              <text x="14" y="216" fill="var(--accent-strong)" font-weight="600">LA</text>
+              <rect x="90" y="204" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="217" fill="currentColor">sent her</text>
+              <rect x="330" y="204" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="217" fill="currentColor">letter .</text>
+              <text x="590" y="217" fill="var(--accent-strong)">a &larr;DET&mdash; letter</text>
+            </g>
+            <g data-step="8">
+              <text x="14" y="244" fill="var(--warn)" font-weight="600">RE</text>
+              <rect x="90" y="232" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="245" fill="currentColor">sent</text>
+              <rect x="330" y="232" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="245" fill="currentColor">letter .</text>
+              <text x="590" y="245" fill="var(--ink-soft)">pop "her" (done)</text>
+            </g>
+            <g data-step="9">
+              <text x="14" y="272" fill="var(--accent-strong)" font-weight="600">RA</text>
+              <rect x="90" y="260" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="273" fill="currentColor">sent letter</text>
+              <rect x="330" y="260" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="273" fill="currentColor">.</text>
+              <text x="590" y="273" fill="var(--accent-strong)">sent &mdash;DOBJ&rarr; letter</text>
+            </g>
+            <g data-step="10">
+              <text x="14" y="300" fill="var(--warn)" font-weight="600">RE</text>
+              <rect x="90" y="288" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="301" fill="currentColor">sent</text>
+              <rect x="330" y="288" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="301" fill="currentColor">.</text>
+              <text x="590" y="301" fill="var(--ink-soft)">pop "letter" (done)</text>
+            </g>
+            <g data-step="11">
+              <text x="14" y="328" fill="var(--accent-strong)" font-weight="600">RA</text>
+              <rect x="90" y="316" width="228" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="96" y="329" fill="currentColor">sent .</text>
+              <rect x="330" y="316" width="248" height="18" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.5"/>
+              <text x="336" y="329" fill="var(--ink-soft)">[ ]</text>
+              <text x="590" y="329" fill="var(--accent-strong)">sent &mdash;PUNC&rarr; .</text>
+            </g>
+          </g>
+
+          <line x1="14" y1="346" x2="706" y2="346" stroke="currentColor" opacity="0.3"/>
+          <text x="14" y="368" font-family="IBM Plex Sans" font-size="12" fill="currentColor"><tspan fill="var(--teal)" font-weight="600">SH</tspan> moves a word in &middot; <tspan fill="var(--accent-strong)" font-weight="600">LA/RA</tspan> create an arc &middot; <tspan fill="var(--warn)" font-weight="600">RE</tspan> discards a finished word</text>
+          <text x="14" y="388" font-family="IBM Plex Mono" font-size="11.5" fill="var(--ink-soft)" data-step="11">Full sequence: SH LA SH RA SH LA RE RA RE RA</text>
+        </svg>
+        <div class="stepper">
+          <button class="step-prev" type="button">&larr; Prev</button>
+          <span class="step-readout">Step 1 / 11</span>
+          <button class="step-next" type="button">Next &rarr;</button>
+          <button class="step-reset" type="button">Reset</button>
+          <span class="predict">Guess the action before revealing it.</span>
+        </div>
+        <p class="step-note" data-step-note="1">Start state: the stack is empty and the buffer holds the whole sentence. Every parse begins here.</p>
+        <p class="step-note" data-step-note="2" hidden><strong>Shift</strong> &mdash; nothing is on the stack yet, so no arc is possible. Move <code>He</code> in.</p>
+        <p class="step-note" data-step-note="3" hidden><strong>Left-Arc</strong> &mdash; <code>He</code> (stack top) is the dependent of <code>sent</code> (buffer front), so draw <code>He &larr; sent</code>. Left-Arc always <em>pops</em> the stack, which is why it empties here.</p>
+        <p class="step-note" data-step-note="4" hidden><strong>Shift</strong> &mdash; <code>sent</code> is the root and needs to sit on the stack to collect its own dependents.</p>
+        <p class="step-note" data-step-note="5" hidden><strong>Right-Arc</strong> &mdash; <code>sent</code> is the head of <code>her</code>. Right-Arc draws the arc <em>and pushes</em> the dependent, so <code>her</code> joins the stack rather than leaving.</p>
+        <p class="step-note" data-step-note="6" hidden><strong>Shift</strong> &mdash; <code>a</code> is a determiner whose head (<code>letter</code>) has not appeared yet, so it must wait on the stack.</p>
+        <p class="step-note" data-step-note="7" hidden><strong>Left-Arc</strong> &mdash; now <code>letter</code> is at the buffer front, so <code>a &larr; letter</code> can be drawn and <code>a</code> pops off.</p>
+        <p class="step-note" data-step-note="8" hidden><strong>Reduce</strong> &mdash; <code>her</code> already has its head and no further dependents. Reduce clears it so the parser can reach <code>sent</code> underneath. This is the step people forget.</p>
+        <p class="step-note" data-step-note="9" hidden><strong>Right-Arc</strong> &mdash; with <code>sent</code> exposed again, draw <code>sent &rarr; letter</code>.</p>
+        <p class="step-note" data-step-note="10" hidden><strong>Reduce</strong> &mdash; <code>letter</code> is finished; clear it to expose <code>sent</code> one more time.</p>
+        <p class="step-note" data-step-note="11" hidden><strong>Right-Arc</strong> &mdash; the final punctuation attaches to the root. Buffer is empty, parse complete. All five arcs from the concept diagram now exist.</p>
+        <figcaption>Watch the buffer drain left-to-right while the stack rises and falls. Every LA/RA emits exactly one arc.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; step through Chu-Liu-Edmonds</span>
+      <figure class="stepped" data-steps="3" role="img" aria-label="Three stage walkthrough of the Chu-Liu-Edmonds algorithm on John saw Mary: scoring all arcs, discovering the cycle created by greedy selection, and contracting the cycle to resolve the final maximum spanning tree">
+        <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="cl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="cl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker>
+            <marker id="cl3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--good)"/></marker>
+          </defs>
+
+          <g data-step-only="1">
+            <text x="14" y="18" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="currentColor">1. Score every possible arc</text>
+            <g font-family="IBM Plex Mono" font-size="11">
+              <circle cx="60" cy="60" r="17" fill="var(--surface-2)" stroke="currentColor"/><text x="60" y="64" text-anchor="middle" fill="currentColor">root</text>
+              <circle cx="60" cy="150" r="17" fill="var(--surface-2)" stroke="currentColor"/><text x="60" y="154" text-anchor="middle" fill="currentColor">John</text>
+              <circle cx="170" cy="105" r="17" fill="var(--surface-2)" stroke="currentColor"/><text x="170" y="109" text-anchor="middle" fill="currentColor">saw</text>
+              <circle cx="170" cy="200" r="17" fill="var(--surface-2)" stroke="currentColor"/><text x="170" y="204" text-anchor="middle" fill="currentColor">Mary</text>
+            </g>
+            <g stroke="currentColor" fill="none" stroke-width="1" opacity="0.6">
+              <path d="M60,77 L60,133" marker-end="url(#cl1)"/>
+              <path d="M74,70 L156,96" marker-end="url(#cl1)"/>
+              <path d="M74,150 L156,196" marker-end="url(#cl1)"/>
+              <path d="M76,143 L155,112" marker-end="url(#cl1)"/>
+              <path d="M158,118 L74,146" marker-end="url(#cl1)"/>
+              <path d="M170,122 L170,183" marker-end="url(#cl1)"/>
+            </g>
+            <g font-family="IBM Plex Mono" font-size="9.5" fill="var(--ink-soft)">
+              <text x="42" y="108">9</text><text x="108" y="76">10</text><text x="104" y="184">3</text>
+              <text x="112" y="120">20</text><text x="112" y="140">30</text><text x="178" y="155">30</text>
+            </g>
+          </g>
+
+          <g data-step-only="2">
+            <text x="250" y="18" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="var(--warn)">2. Greedy pick &rarr; cycle!</text>
+            <g font-family="IBM Plex Mono" font-size="11">
+              <circle cx="296" cy="60" r="17" fill="var(--surface-2)" stroke="currentColor"/><text x="296" y="64" text-anchor="middle" fill="currentColor">root</text>
+              <circle cx="296" cy="150" r="17" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/><text x="296" y="154" text-anchor="middle" fill="var(--warn)">John</text>
+              <circle cx="406" cy="105" r="17" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/><text x="406" y="109" text-anchor="middle" fill="var(--warn)">saw</text>
+              <circle cx="406" cy="200" r="17" fill="var(--surface-2)" stroke="currentColor"/><text x="406" y="204" text-anchor="middle" fill="currentColor">Mary</text>
+            </g>
+            <g stroke="var(--warn)" fill="none" stroke-width="2">
+              <path d="M312,143 L391,112" marker-end="url(#cl2)"/>
+              <path d="M394,118 L310,146" marker-end="url(#cl2)"/>
+            </g>
+            <path d="M406,122 L406,183" stroke="currentColor" fill="none" stroke-width="1.5" marker-end="url(#cl1)"/>
+            <g font-family="IBM Plex Mono" font-size="9.5">
+              <text x="348" y="118" fill="var(--warn)">20</text><text x="348" y="140" fill="var(--warn)">30</text>
+              <text x="414" y="155" fill="var(--ink-soft)">30</text>
+            </g>
+            <text x="250" y="238" font-family="IBM Plex Sans" font-size="11" fill="var(--warn)">John and saw each pick</text>
+            <text x="250" y="252" font-family="IBM Plex Sans" font-size="11" fill="var(--warn)">the other &mdash; not a tree.</text>
+          </g>
+
+          <g data-step-only="3">
+            <text x="500" y="18" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="var(--good)">3. Contract, re-score, unpack</text>
+            <g font-family="IBM Plex Mono" font-size="11">
+              <circle cx="546" cy="60" r="17" fill="var(--surface-2)" stroke="currentColor"/><text x="546" y="64" text-anchor="middle" fill="currentColor">root</text>
+              <rect x="510" y="128" width="86" height="44" rx="10" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <text x="553" y="146" text-anchor="middle" fill="var(--good)" font-size="10">w_js</text>
+              <text x="553" y="162" text-anchor="middle" fill="var(--good)" font-size="10">saw&rarr;John</text>
+              <circle cx="656" cy="200" r="17" fill="var(--surface-2)" stroke="currentColor"/><text x="656" y="204" text-anchor="middle" fill="currentColor">Mary</text>
+            </g>
+            <g stroke="var(--good)" fill="none" stroke-width="2">
+              <path d="M546,77 L550,124" marker-end="url(#cl3)"/>
+              <path d="M596,160 L640,192" marker-end="url(#cl3)"/>
+            </g>
+            <g font-family="IBM Plex Mono" font-size="9.5" fill="var(--good)">
+              <text x="558" y="104">40</text><text x="614" y="170">30</text>
+            </g>
+            <text x="500" y="238" font-family="IBM Plex Mono" font-size="10.5" fill="var(--ink-soft)">into cycle: root&rarr;saw&rarr;John = 40</text>
+            <text x="500" y="252" font-family="IBM Plex Mono" font-size="10.5" fill="var(--ink-soft)">(beats root&rarr;John&rarr;saw = 29)</text>
+            <text x="500" y="274" font-family="IBM Plex Mono" font-size="11" fill="var(--good)" font-weight="600">MST: root&rarr;saw, saw&rarr;John, saw&rarr;Mary</text>
+          </g>
+        </svg>
+        <div class="stepper">
+          <button class="step-prev" type="button">&larr; Prev</button>
+          <span class="step-readout">Step 1 / 3</span>
+          <button class="step-next" type="button">Next &rarr;</button>
+          <button class="step-reset" type="button">Reset</button>
+          <span class="predict">Which two nodes will form the cycle?</span>
+        </div>
+        <p class="step-note" data-step-note="1">Every word could depend on every other, so start with a fully connected weighted graph. Higher weight = the model likes that arc more.</p>
+        <p class="step-note" data-step-note="2" hidden>Each node greedily takes its single best <em>incoming</em> arc. <code>John</code> takes <code>saw&rarr;John</code> (30) and <code>saw</code> takes <code>John&rarr;saw</code> (20) &mdash; they point at each other. A cycle is not a tree, so the greedy answer is illegal and must be repaired.</p>
+        <p class="step-note" data-step-note="3" hidden>Collapse the cycle into a single node <code>w_js</code> and re-score. Getting <em>into</em> the cycle costs <code>root&rarr;saw&rarr;John = 40</code>, which beats <code>root&rarr;John&rarr;saw = 29</code>. Getting <em>out</em> to Mary is best via <code>saw</code> (30). Expand the contraction back and the legal MST falls out.</p>
+        <figcaption>The cycle is the whole difficulty. Contracting it turns the problem back into a solvable tree, then you expand it again.</figcaption>
+      </figure>
+
+      <div class="practice">
+        <h3>Practice questions &mdash; the professor's own exam-style exercises</h3>
+        <p>These two appear <em>verbatim</em> in the Session 10 slides, already phrased as exam problems. Redo both from a blank page before revealing.</p>
+        <p><strong>1.</strong> For "John saw Mary" (John/Mary = Noun, saw = Verb), features {stack empty / top-stack Noun &amp; top-buffer Verb / top-stack Verb &amp; top-buffer Noun} all weighted 5.0, except Left-Arc = 5.5 in all three. Report the weights after <strong>one Arc-Eager iteration</strong>.</p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal">
+            <figure role="img" aria-label="Perceptron weight update diagram: the model predicts Left-Arc but the oracle says Shift, so the Left-Arc weight decreases from 5.5 to 4.5 and the Shift weight increases from 5.0 to 6.0">
+              <svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg">
+                <defs><marker id="pu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+                <rect x="20" y="34" width="170" height="52" rx="8" fill="var(--warn-soft)" stroke="var(--warn)"/>
+                <text x="105" y="54" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="var(--warn)" font-weight="600">model predicts</text>
+                <text x="105" y="74" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="var(--warn)">Left-Arc</text>
+
+                <rect x="20" y="112" width="170" height="52" rx="8" fill="var(--good-soft)" stroke="var(--good)"/>
+                <text x="105" y="132" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="var(--good)" font-weight="600">oracle says (correct)</text>
+                <text x="105" y="152" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="var(--good)">Shift</text>
+
+                <text x="250" y="94" font-family="IBM Plex Mono" font-size="12" fill="currentColor">mismatch &rarr; update</text>
+                <path d="M195,60 L245,84" stroke="var(--warn)" fill="none" stroke-width="1.4" marker-end="url(#pu)"/>
+                <path d="M195,138 L245,104" stroke="var(--good)" fill="none" stroke-width="1.4" marker-end="url(#pu)"/>
+
+                <text x="410" y="40" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">W = W + f(c,t&#8320;) &minus; f(c,t*)</text>
+
+                <rect x="410" y="58" width="190" height="42" rx="8" fill="var(--surface-2)" stroke="var(--warn)"/>
+                <text x="505" y="75" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" fill="var(--warn)">Left-Arc: 5.5 &rarr; 4.5</text>
+                <text x="505" y="91" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="var(--ink-soft)">fired wrongly, push down</text>
+
+                <rect x="410" y="112" width="190" height="42" rx="8" fill="var(--surface-2)" stroke="var(--good)"/>
+                <text x="505" y="129" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" fill="var(--good)">Shift: 5.0 &rarr; 6.0</text>
+                <text x="505" y="145" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="var(--ink-soft)">should have fired, push up</text>
+
+                <text x="20" y="196" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-soft)">final: [4.5, 5.5, 5.5 | 5.0, 5.0, 5.0 | 5.0, 5.0, 5.0 | 6.0, 5.0, 5.0]</text>
+                <text x="20" y="212" font-family="IBM Plex Sans" font-size="11" fill="var(--ink-soft)">All other weights untouched &mdash; only the two features that actually fired move.</text>
+              </svg>
+              <figcaption>The perceptron rule in one picture: penalise what fired wrongly, reward what should have fired, leave everything else alone.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <p style="margin-top:14px"><strong>2.</strong> Same sentence, MST version: root&rarr;John=9, root&rarr;saw=10, root&rarr;Mary=9, John&rarr;saw=20, saw&rarr;John=30, saw&rarr;Mary=30, John&rarr;Mary=3. Run Chu-Liu-Edmonds.</p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal"><pre>Greedy best-incoming per node creates a cycle: John&rarr;saw(20) and saw&rarr;John(30).
+Contract the cycle into one node w_js.
+Best way IN:  root&rarr;saw&rarr;John = 10+30 = 40   (beats root&rarr;John&rarr;saw = 9+20 = 29)
+Best way OUT: max(John&rarr;Mary=3, saw&rarr;Mary=30) = 30, via saw
+Unpack &rarr; final MST = root&rarr;saw (10), saw&rarr;John (30), saw&rarr;Mary (30)</pre>
+          <p style="margin-top:8px">This is exactly the three-stage stepper above &mdash; walk it visually if the arithmetic gets confusing.</p></div>
+        </details>
+      </div>
+
+      <div class="callout">
+        <strong>Coverage gap:</strong> the professor's slides never cover UAS/LAS evaluation metrics,
+        though the syllabus lists "Evaluation." If tested, T1 Ch.19 is your <em>only</em> source &mdash;
+        the one place you genuinely need the open book rather than your memory.
+      </div>
+    </section>
+
+    <!-- ============ SESSION 11 ============ -->
+    <section class="topic-panel" id="panel-s11">
+      <div class="eyebrow"><span class="pill session">Session 11</span><span class="pill lookup">Lookup: T1 Ch.10</span></div>
+      <h2>Attention, Transformers &amp; BERT</h2>
+      <p class="intro">Attention lets a model decide, for each thing it is computing, how much to look at every input position. It scores relevance (<strong>Query &middot; Key</strong>), turns scores into weights summing to 1 (<strong>softmax</strong>), then blends the <strong>Values</strong> by those weights. Stack that in layers, add position information, and you have a Transformer. <strong>BERT</strong> is the encoder half, pretrained by filling in masked words and judging whether two sentences follow one another.</p>
+
+      <span class="step-label">Concept &mdash; the problem attention solves</span>
+      <figure role="img" aria-label="Comparison of a plain encoder decoder where all input must squeeze through one fixed context vector versus attention where the decoder reads every encoder state directly with different weights">
+        <svg viewBox="0 0 700 270" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="at1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="at2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+          </defs>
+          <text x="14" y="18" font-family="IBM Plex Sans" font-size="12.5" font-weight="600" fill="var(--warn)">Without attention &mdash; one bottleneck vector</text>
+          <g font-family="IBM Plex Mono" font-size="10.5">
+            <rect x="14" y="34" width="42" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="35" y="51" text-anchor="middle" fill="currentColor">h1</text>
+            <rect x="62" y="34" width="42" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="83" y="51" text-anchor="middle" fill="currentColor">h2</text>
+            <rect x="110" y="34" width="42" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="131" y="51" text-anchor="middle" fill="currentColor">h3</text>
+            <rect x="158" y="34" width="42" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="179" y="51" text-anchor="middle" fill="currentColor">h4</text>
+            <circle cx="255" cy="47" r="21" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/>
+            <text x="255" y="51" text-anchor="middle" fill="var(--warn)" font-size="11">c</text>
+            <rect x="320" y="34" width="90" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="365" y="51" text-anchor="middle" fill="currentColor">decoder</text>
+          </g>
+          <g stroke="var(--warn)" fill="none" stroke-width="1.2">
+            <path d="M35,60 L240,54" marker-end="url(#at1)"/><path d="M83,60 L240,52" marker-end="url(#at1)"/>
+            <path d="M131,60 L238,50" marker-end="url(#at1)"/><path d="M179,60 L236,49" marker-end="url(#at1)"/>
+          </g>
+          <path d="M276,47 L315,47" stroke="currentColor" fill="none" stroke-width="1.4" marker-end="url(#at1)"/>
+          <text x="430" y="44" font-family="IBM Plex Sans" font-size="11" fill="var(--warn)">Everything must squeeze</text>
+          <text x="430" y="58" font-family="IBM Plex Sans" font-size="11" fill="var(--warn)">through one fixed vector.</text>
+
+          <line x1="14" y1="92" x2="686" y2="92" stroke="currentColor" opacity="0.25"/>
+
+          <text x="14" y="118" font-family="IBM Plex Sans" font-size="12.5" font-weight="600" fill="var(--teal)">With attention &mdash; decoder reads every state, weighted</text>
+          <g font-family="IBM Plex Mono" font-size="10.5">
+            <rect x="14" y="134" width="42" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="35" y="151" text-anchor="middle" fill="currentColor">h1</text>
+            <rect x="62" y="134" width="42" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="83" y="151" text-anchor="middle" fill="currentColor">h2</text>
+            <rect x="110" y="134" width="42" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="131" y="151" text-anchor="middle" fill="currentColor">h3</text>
+            <rect x="158" y="134" width="42" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="179" y="151" text-anchor="middle" fill="currentColor">h4</text>
+            <rect x="320" y="134" width="90" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="365" y="151" text-anchor="middle" fill="currentColor">decoder</text>
+          </g>
+          <g stroke="var(--teal)" fill="none">
+            <path d="M56,147 L315,147" stroke-width="1" opacity="0.45" marker-end="url(#at2)"/>
+            <path d="M104,144 L315,146" stroke-width="3.2" marker-end="url(#at2)"/>
+            <path d="M152,147 L315,148" stroke-width="1.6" opacity="0.7" marker-end="url(#at2)"/>
+            <path d="M200,150 L315,150" stroke-width="1" opacity="0.45" marker-end="url(#at2)"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="9.5" fill="var(--teal)">
+            <text x="222" y="132">.08</text><text x="248" y="132">.62</text><text x="274" y="132">.22</text><text x="300" y="132">.08</text>
+          </g>
+          <text x="430" y="144" font-family="IBM Plex Sans" font-size="11" fill="var(--teal)">Thicker line = higher weight.</text>
+          <text x="430" y="158" font-family="IBM Plex Sans" font-size="11" fill="var(--teal)">Nothing is lost; focus shifts.</text>
+
+          <text x="14" y="205" font-family="IBM Plex Sans" font-size="12" fill="currentColor" font-weight="600">The three steps, every time:</text>
+          <g font-family="IBM Plex Mono" font-size="11">
+            <rect x="14" y="218" width="200" height="32" rx="6" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="114" y="238" text-anchor="middle" fill="currentColor">1. score = Q &middot; K</text>
+            <rect x="232" y="218" width="200" height="32" rx="6" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="332" y="238" text-anchor="middle" fill="currentColor">2. weights = softmax</text>
+            <rect x="450" y="218" width="200" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="550" y="238" text-anchor="middle" fill="var(--accent-strong)">3. output = &Sigma; w &times; V</text>
+          </g>
+        </svg>
+        <figcaption>Attention removes the fixed-size bottleneck: instead of compressing the input once, the decoder re-weights all encoder states at every step.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; step through self-attention</span>
+      <figure class="stepped" data-steps="4" role="img" aria-label="Self attention computation revealed in stages: query and keys and values, then the three scores, then the softmax weights, then the blended output vector">
+        <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="sa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="sa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+          </defs>
+          <g font-family="IBM Plex Mono" font-size="12.5">
+            <rect x="20" y="135" width="120" height="46" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="80" y="157" text-anchor="middle" fill="currentColor">Query&#8321;</text>
+            <text x="80" y="172" text-anchor="middle" fill="var(--ink-soft)" font-size="11">[1,0,2]</text>
+
+            <rect x="230" y="30" width="120" height="42" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="290" y="55" text-anchor="middle" fill="currentColor">Key&#8321; [0,1,1]</text>
+            <rect x="230" y="158" width="120" height="42" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="290" y="183" text-anchor="middle" fill="currentColor">Key&#8322; [4,4,0]</text>
+            <rect x="230" y="248" width="120" height="42" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="290" y="273" text-anchor="middle" fill="currentColor">Key&#8323; [2,3,1]</text>
+
+            <rect x="430" y="30" width="130" height="42" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="495" y="55" text-anchor="middle" fill="currentColor">Value&#8321; [1,2,3]</text>
+            <rect x="430" y="158" width="130" height="42" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="495" y="183" text-anchor="middle" fill="currentColor">Value&#8322; [2,8,0]</text>
+            <rect x="430" y="248" width="130" height="42" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="495" y="273" text-anchor="middle" fill="currentColor">Value&#8323; [2,6,3]</text>
+          </g>
+
+          <g data-step="4">
+            <rect x="630" y="135" width="115" height="46" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="687" y="157" text-anchor="middle" font-family="IBM Plex Mono" font-size="12.5" fill="var(--accent-strong)" font-weight="600">Output&#8321;</text>
+            <text x="687" y="172" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--accent-strong)">[2.0, 7.0, 1.5]</text>
+          </g>
+
+          <g data-step="2">
+            <g stroke="currentColor" fill="none" stroke-width="1.2">
+              <path d="M140,150 L226,53" marker-end="url(#sa1)"/>
+              <path d="M140,158 L226,177" marker-end="url(#sa1)"/>
+              <path d="M140,167 L226,266" marker-end="url(#sa1)"/>
+            </g>
+            <g font-family="IBM Plex Mono" font-size="11" fill="var(--ink-soft)">
+              <text x="168" y="92">score 2</text><text x="168" y="152">score 4</text><text x="168" y="232">score 4</text>
+            </g>
+          </g>
+
+          <g data-step="3">
+            <g fill="none">
+              <path d="M350,51 L426,51" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.4" marker-end="url(#sa1)"/>
+              <path d="M350,179 L426,179" stroke="var(--teal)" stroke-width="2.6" marker-end="url(#sa2)"/>
+              <path d="M350,269 L426,269" stroke="var(--teal)" stroke-width="2.6" marker-end="url(#sa2)"/>
+            </g>
+            <g font-family="IBM Plex Mono" font-size="11">
+              <text x="362" y="42" fill="var(--ink-soft)">w = 0.0</text>
+              <text x="362" y="170" fill="var(--teal)" font-weight="600">w = 0.5</text>
+              <text x="362" y="260" fill="var(--teal)" font-weight="600">w = 0.5</text>
+            </g>
+          </g>
+
+          <g data-step="4" stroke="var(--teal)" fill="none" stroke-width="2">
+            <path d="M560,175 L624,160" marker-end="url(#sa2)"/>
+            <path d="M560,258 L624,172" marker-end="url(#sa2)"/>
+          </g>
+
+          <text x="20" y="306" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)" data-step="4">softmax([2,4,4]) = [0.0, 0.5, 0.5] &mdash; Value&#8321; contributes nothing, so Output&#8321; is a clean 50/50 blend of Value&#8322; and Value&#8323;.</text>
+        </svg>
+        <div class="stepper">
+          <button class="step-prev" type="button">&larr; Prev</button>
+          <span class="step-readout">Step 1 / 4</span>
+          <button class="step-next" type="button">Next &rarr;</button>
+          <button class="step-reset" type="button">Reset</button>
+          <span class="predict">Compute each score yourself first.</span>
+        </div>
+        <p class="step-note" data-step-note="1">Every input token has produced three vectors: a Query (what am I looking for?), a Key (what do I offer?) and a Value (what do I actually contribute?). We are computing the output for token 1, so we use <strong>Query&#8321;</strong> only.</p>
+        <p class="step-note" data-step-note="2" hidden>Dot Query&#8321; against every Key. <code>[1,0,2]&middot;[0,1,1] = 2</code>, <code>[1,0,2]&middot;[4,4,0] = 4</code>, <code>[1,0,2]&middot;[2,3,1] = 4</code>. Higher score = more relevant.</p>
+        <p class="step-note" data-step-note="3" hidden>Softmax turns [2,4,4] into weights that sum to 1: <code>[0.0, 0.5, 0.5]</code>. The two joint-highest scores split the attention evenly and the low score is squashed to essentially zero.</p>
+        <p class="step-note" data-step-note="4" hidden>Blend the Values by those weights: <code>0&times;[1,2,3] + 0.5&times;[2,8,0] + 0.5&times;[2,6,3] = [2.0, 7.0, 1.5]</code>. Note Value&#8321; still exists &mdash; it is just multiplied by nothing.</p>
+        <figcaption>Real professor example. This exact three-step pattern is all attention ever does, at any scale.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; how BERT is trained</span>
+      <figure role="img" aria-label="BERT architecture showing token segment and position embeddings feeding a stack of transformer encoder layers, with the CLS position driving the next sentence prediction head and the masked token position driving the masked language model head">
+        <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="bt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+
+          <g font-family="IBM Plex Mono" font-size="11">
+            <text x="14" y="316" fill="var(--ink-soft)">input</text>
+            <rect x="80" y="298" width="66" height="26" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="113" y="315" text-anchor="middle" fill="var(--accent-strong)">[CLS]</text>
+            <rect x="152" y="298" width="66" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="185" y="315" text-anchor="middle" fill="currentColor">the</text>
+            <rect x="224" y="298" width="66" height="26" rx="5" fill="var(--warn-soft)" stroke="var(--warn)"/><text x="257" y="315" text-anchor="middle" fill="var(--warn)">[MASK]</text>
+            <rect x="296" y="298" width="66" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="329" y="315" text-anchor="middle" fill="currentColor">store</text>
+            <rect x="368" y="298" width="66" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="401" y="315" text-anchor="middle" fill="currentColor">[SEP]</text>
+            <rect x="440" y="298" width="80" height="26" rx="5" fill="var(--surface-2)" stroke="currentColor"/><text x="480" y="315" text-anchor="middle" fill="currentColor">sentence B</text>
+          </g>
+          <text x="540" y="311" font-family="IBM Plex Sans" font-size="10.5" fill="var(--ink-soft)">token + segment</text>
+          <text x="540" y="324" font-family="IBM Plex Sans" font-size="10.5" fill="var(--ink-soft)">+ position embeddings</text>
+
+          <g stroke="currentColor" fill="none" stroke-width="1.1" opacity="0.6">
+            <path d="M113,298 L113,270" marker-end="url(#bt)"/><path d="M185,298 L185,270" marker-end="url(#bt)"/>
+            <path d="M257,298 L257,270" marker-end="url(#bt)"/><path d="M329,298 L329,270" marker-end="url(#bt)"/>
+            <path d="M401,298 L401,270" marker-end="url(#bt)"/><path d="M480,298 L480,270" marker-end="url(#bt)"/>
+          </g>
+
+          <rect x="80" y="176" width="440" height="90" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.6"/>
+          <text x="300" y="204" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="var(--teal)" font-weight="600">Transformer encoder stack</text>
+          <text x="300" y="226" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--teal)">bidirectional self-attention &times; 12 layers (base) / 24 (large)</text>
+          <text x="300" y="246" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="var(--teal)">every token sees every other token, both directions</text>
+
+          <g stroke="currentColor" fill="none" stroke-width="1.4">
+            <path d="M113,176 L113,134" marker-end="url(#bt)"/>
+            <path d="M257,176 L257,134" marker-end="url(#bt)"/>
+          </g>
+
+          <rect x="30" y="78" width="166" height="54" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+          <text x="113" y="97" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="var(--accent-strong)" font-weight="600">NSP head</text>
+          <text x="113" y="113" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--accent-strong)">softmax(W_NSP &middot; h_CLS)</text>
+          <text x="113" y="126" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="var(--accent-strong)">does B follow A?</text>
+
+          <rect x="174" y="78" width="166" height="54" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.6"/>
+          <text x="257" y="97" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="var(--warn)" font-weight="600">MLM head</text>
+          <text x="257" y="113" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--warn)">softmax(W_V &middot; h_i)</text>
+          <text x="257" y="126" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="var(--warn)">which word was hidden?</text>
+
+          <text x="380" y="96" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">Masking rule: pick 15% of tokens &rarr;</text>
+          <text x="380" y="112" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">80% become [MASK], 10% a random word,</text>
+          <text x="380" y="128" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">10% left alone &mdash; but all are predicted.</text>
+
+          <text x="14" y="34" font-family="IBM Plex Sans" font-size="12" fill="currentColor" font-weight="600">Two heads, two training signals, one shared encoder</text>
+          <text x="14" y="52" font-family="IBM Plex Mono" font-size="10.5" fill="var(--ink-soft)">base: 12 layers, 768-dim, 12 heads, 110M params &middot; large: 24 layers, 1024-dim, 16 heads, 340M params</text>
+        </svg>
+        <figcaption>Only two positions matter at training time: <code>[CLS]</code> drives next-sentence prediction, and each masked position drives the cloze task.</figcaption>
+      </figure>
+
+      <div class="practice">
+        <h3>Practice question &mdash; self-attention</h3>
+        <p>Using the <em>same</em> keys and values from the stepper above, compute <strong>Output&#8322;</strong> for Query&#8322; = [2,2,2].</p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal">
+            <figure role="img" aria-label="Computation of output two showing scores four, sixteen and twelve, softmax weights near zero, zero point nine eight and zero point zero two, and the resulting output vector two, eight, zero">
+              <svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg">
+                <text x="16" y="22" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="currentColor">Step 1 &mdash; score against each key</text>
+                <g font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">
+                  <text x="26" y="44">[2,2,2] &middot; [0,1,1] = 0 + 2 + 2 = 4</text>
+                  <text x="26" y="63">[2,2,2] &middot; [4,4,0] = 8 + 8 + 0 = 16</text>
+                  <text x="26" y="82">[2,2,2] &middot; [2,3,1] = 4 + 6 + 2 = 12</text>
+                </g>
+
+                <text x="16" y="112" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="currentColor">Step 2 &mdash; softmax (score 16 dominates)</text>
+                <g font-family="IBM Plex Mono" font-size="11">
+                  <rect x="26" y="122" width="4" height="18" fill="var(--ink-soft)"/>
+                  <text x="40" y="136" fill="var(--ink-soft)">w&#8321; &asymp; 0.00</text>
+                  <rect x="150" y="122" width="196" height="18" fill="var(--teal)"/>
+                  <text x="356" y="136" fill="var(--teal)" font-weight="600">w&#8322; &asymp; 0.98</text>
+                  <rect x="460" y="122" width="8" height="18" fill="var(--ink-soft)"/>
+                  <text x="478" y="136" fill="var(--ink-soft)">w&#8323; &asymp; 0.02</text>
+                </g>
+
+                <text x="16" y="176" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="currentColor">Step 3 &mdash; blend the values</text>
+                <text x="26" y="198" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">0.00&times;[1,2,3] + 0.98&times;[2,8,0] + 0.02&times;[2,6,3]</text>
+                <rect x="26" y="210" width="200" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="126" y="229" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="var(--accent-strong)" font-weight="600">Output&#8322; &asymp; [2.0, 8.0, 0.0]</text>
+                <text x="246" y="229" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">Matches the slide value exactly.</text>
+              </svg>
+              <figcaption>Because one score is far larger, softmax collapses almost all the weight onto Value&#8322; &mdash; the output is nearly a copy of it.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ SESSION 12 ============ -->
+    <section class="topic-panel" id="panel-s12">
+      <div class="eyebrow"><span class="pill session">Session 12</span><span class="pill lookup">Lookup: T1 Ch.15</span></div>
+      <h2>Word Sense Disambiguation &amp; WordNet</h2>
+      <p class="intro">Many words carry more than one meaning &mdash; "bank" is a riverside or a financial institution. <strong>WordNet</strong> is a large network of meanings linked by relations like is-a and part-of. <strong>WSD</strong> picks the right sense in context. The simplified <strong>Lesk algorithm</strong> does it by counting how many context words also appear in each candidate sense's dictionary definition; most overlap wins.</p>
+
+      <span class="step-label">Concept &mdash; how senses live in WordNet</span>
+      <figure role="img" aria-label="Two hypernym chains for the word bass: sense three climbs through singer musician performer to person and organism, while sense seven climbs through musical instrument device to artifact, and both converge at the shared abstract node whole unit and then entity">
+        <svg viewBox="0 0 620 470" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="wn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+
+          <text x="14" y="18" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-soft)">The same word "bass" sits in two completely different parts of the hierarchy &mdash; that separation <tspan font-weight="600">is</tspan> the sense distinction.</text>
+
+          <g font-family="IBM Plex Mono" font-size="11">
+            <rect x="60" y="36" width="150" height="34" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="135" y="52" text-anchor="middle" fill="var(--accent-strong)" font-weight="600">bass&#179;</text>
+            <text x="135" y="64" text-anchor="middle" fill="var(--accent-strong)" font-size="9.5">a male singer</text>
+
+            <rect x="400" y="36" width="150" height="34" rx="7" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.8"/>
+            <text x="475" y="52" text-anchor="middle" fill="var(--teal)" font-weight="600">bass&#8311;</text>
+            <text x="475" y="64" text-anchor="middle" fill="var(--teal)" font-size="9.5">an instrument</text>
+
+            <rect x="60" y="92" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="109" text-anchor="middle" fill="currentColor">singer</text>
+            <rect x="60" y="136" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="153" text-anchor="middle" fill="currentColor">musician</text>
+            <rect x="60" y="180" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="197" text-anchor="middle" fill="currentColor">performer</text>
+            <rect x="60" y="224" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="241" text-anchor="middle" fill="currentColor">person</text>
+            <rect x="60" y="268" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="285" text-anchor="middle" fill="currentColor">organism</text>
+
+            <rect x="400" y="92" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="475" y="109" text-anchor="middle" fill="currentColor">musical instrument</text>
+            <rect x="400" y="136" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="475" y="153" text-anchor="middle" fill="currentColor">device</text>
+            <rect x="400" y="180" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="475" y="197" text-anchor="middle" fill="currentColor">instrumentality</text>
+            <rect x="400" y="224" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="475" y="241" text-anchor="middle" fill="currentColor">artifact</text>
+
+            <rect x="230" y="330" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/><text x="305" y="347" text-anchor="middle" fill="currentColor">whole, unit</text>
+            <rect x="230" y="374" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="305" y="391" text-anchor="middle" fill="currentColor">object</text>
+            <rect x="230" y="418" width="150" height="26" rx="6" fill="var(--surface-2)" stroke="currentColor"/><text x="305" y="435" text-anchor="middle" fill="currentColor">entity</text>
+          </g>
+
+          <g stroke="currentColor" fill="none" stroke-width="1.2" opacity="0.7">
+            <path d="M135,70 L135,88" marker-end="url(#wn)"/>
+            <path d="M135,118 L135,132" marker-end="url(#wn)"/>
+            <path d="M135,162 L135,176" marker-end="url(#wn)"/>
+            <path d="M135,206 L135,220" marker-end="url(#wn)"/>
+            <path d="M135,250 L135,264" marker-end="url(#wn)"/>
+            <path d="M135,294 L245,326" marker-end="url(#wn)"/>
+            <path d="M475,70 L475,88" marker-end="url(#wn)"/>
+            <path d="M475,118 L475,132" marker-end="url(#wn)"/>
+            <path d="M475,162 L475,176" marker-end="url(#wn)"/>
+            <path d="M475,206 L475,220" marker-end="url(#wn)"/>
+            <path d="M475,250 L365,326" marker-end="url(#wn)"/>
+            <path d="M305,356 L305,370" marker-end="url(#wn)"/>
+            <path d="M305,400 L305,414" marker-end="url(#wn)"/>
+          </g>
+
+          <text x="24" y="312" font-family="IBM Plex Sans" font-size="10.5" fill="var(--accent-strong)">living-thing branch</text>
+          <text x="470" y="278" font-family="IBM Plex Sans" font-size="10.5" fill="var(--teal)">artifact branch</text>
+          <text x="392" y="347" font-family="IBM Plex Sans" font-size="10.5" fill="var(--ink-soft)">&larr; they only meet up here</text>
+        </svg>
+        <figcaption>Each arrow is a <em>hypernym</em> (is-a) link. Distance between two senses in this graph is what similarity measures actually compute.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; Lesk by gloss overlap</span>
+      <figure role="img" aria-label="Lesk algorithm overlap diagram where the context sentence shares the words deposits and mortgage with the financial institution sense of bank and shares nothing with the riverbank sense, so the financial sense is selected">
+        <svg viewBox="0 0 700 265" xmlns="http://www.w3.org/2000/svg">
+          <text x="20" y="16" font-family="IBM Plex Sans" font-size="11" fill="var(--ink-soft)">CONTEXT SENTENCE (content words)</text>
+          <g font-family="IBM Plex Mono" font-size="12.5" fill="currentColor">
+            <text x="30" y="38">guarantee</text>
+            <text x="128" y="38" fill="var(--accent-strong)" font-weight="700">deposits</text>
+            <text x="222" y="38">cover</text><text x="288" y="38">tuition</text><text x="368" y="38">invests</text>
+            <text x="448" y="38" fill="var(--accent-strong)" font-weight="700">mortgage</text>
+            <text x="556" y="38">securities</text>
+          </g>
+
+          <text x="20" y="118" font-family="IBM Plex Sans" font-size="12" fill="var(--good)" font-weight="600">bank&#185; &mdash; financial institution</text>
+          <g font-family="IBM Plex Mono" font-size="12.5" fill="currentColor">
+            <text x="30" y="146">financial</text><text x="122" y="146">institution</text><text x="228" y="146">accepts</text>
+            <text x="306" y="146" fill="var(--accent-strong)" font-weight="700">deposits</text>
+            <text x="400" y="146">lending</text>
+            <text x="478" y="146" fill="var(--accent-strong)" font-weight="700">mortgage</text>
+          </g>
+          <text x="30" y="172" font-family="IBM Plex Sans" font-size="12.5" fill="var(--good)" font-weight="700">2 matches &rarr; winner</text>
+
+          <text x="20" y="212" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-soft)" font-weight="600">bank&#178; &mdash; sloping land by water</text>
+          <g font-family="IBM Plex Mono" font-size="12.5" fill="var(--ink-soft)">
+            <text x="30" y="240">sloping</text><text x="110" y="240">land</text><text x="176" y="240">beside</text>
+            <text x="256" y="240">water</text><text x="326" y="240">canoe</text><text x="400" y="240">river</text><text x="466" y="240">currents</text>
+          </g>
+          <text x="566" y="240" font-family="IBM Plex Sans" font-size="12.5" fill="var(--warn)" font-weight="700">0 matches</text>
+
+          <g stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4,3">
+            <path d="M162,44 L340,136"/>
+            <path d="M486,44 L512,136"/>
+          </g>
+        </svg>
+        <figcaption>Real professor example. Lesk needs no training data at all &mdash; just the dictionary glosses and a word-overlap count.</figcaption>
+      </figure>
+
+      <div class="panel-box">
+        <h3>Worked example &mdash; Naive Bayes WSD</h3>
+        <table>
+          <thead><tr><th>Doc</th><th>Words</th><th>Class</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>fish smoked fish</td><td>f</td></tr>
+            <tr><td>2</td><td>fish line</td><td>f</td></tr>
+            <tr><td>3</td><td>fish haul smoked</td><td>f</td></tr>
+            <tr><td>4</td><td>guitar jazz line</td><td>g</td></tr>
+            <tr><td>5 (test)</td><td>line guitar jazz jazz</td><td>?</td></tr>
+          </tbody>
+        </table>
+        <pre>V = {fish,smoked,line,haul,guitar,jazz}, |V| = 6.   P(f) = 3/4,  P(g) = 1/4
+P(w|c) = (count(w,c) + 1) / (count(c) + |V|)          [add-1 smoothing]
+
+P(f|d5) &prop; 3/4 &times; 2/14 &times; (1/14)&sup2; &times; 1/14 &asymp; 0.00003
+P(g|d5) &prop; 1/4 &times; 2/9  &times; (2/9)&sup2;  &times; 2/9  &asymp; 0.0006     &rarr; class g wins</pre>
+        <p style="margin-top:8px">Note the prior favours <code>f</code> (3 of 4 documents), yet <code>g</code> still wins &mdash; the evidence from three matching words overwhelms it. That trade-off is often the point of the question.</p>
+      </div>
+
+      <div class="practice">
+        <h3>Practice question &mdash; Lesk</h3>
+        <p>Disambiguate "bank" in: <em>"He cashed a check and left the bank in a hurry."</em> using the same two glosses.</p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal">
+            <figure role="img" aria-label="Lesk overlap for the second sentence: the words cashed and check match the financial sense signature giving two matches while the riverbank sense matches nothing">
+              <svg viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg">
+                <text x="16" y="16" font-family="IBM Plex Sans" font-size="11" fill="var(--ink-soft)">CONTEXT content words</text>
+                <g font-family="IBM Plex Mono" font-size="12.5" fill="currentColor">
+                  <text x="26" y="38" fill="var(--accent-strong)" font-weight="700">cashed</text>
+                  <text x="112" y="38" fill="var(--accent-strong)" font-weight="700">check</text>
+                  <text x="184" y="38">left</text><text x="238" y="38">hurry</text>
+                </g>
+                <text x="16" y="88" font-family="IBM Plex Sans" font-size="12" fill="var(--good)" font-weight="600">bank&#185; signature (gloss + its example sentences)</text>
+                <g font-family="IBM Plex Mono" font-size="12" fill="currentColor">
+                  <text x="26" y="112">"he</text>
+                  <text x="60" y="112" fill="var(--accent-strong)" font-weight="700">cashed</text>
+                  <text x="136" y="112">a</text>
+                  <text x="154" y="112" fill="var(--accent-strong)" font-weight="700">check</text>
+                  <text x="214" y="112">at the bank"</text>
+                  <text x="330" y="112" fill="var(--ink-soft)">&middot; "holds the mortgage&hellip;"</text>
+                </g>
+                <text x="26" y="136" font-family="IBM Plex Sans" font-size="12.5" fill="var(--good)" font-weight="700">2 matches</text>
+                <text x="16" y="168" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-soft)">bank&#178; signature (canoe, river, currents, sloping land&hellip;) &mdash; <tspan fill="var(--warn)" font-weight="700">0 matches</tspan></text>
+                <g stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4,3">
+                  <path d="M52,44 L88,102"/><path d="M136,44 L178,102"/>
+                </g>
+                <text x="330" y="140" font-family="IBM Plex Sans" font-size="12.5" fill="var(--good)" font-weight="700">&rarr; bank&#185; (financial) wins, 2&ndash;0</text>
+              </svg>
+              <figcaption>Note the matches come from bank&#185;'s <em>example sentences</em>, not its gloss &mdash; Lesk's signature includes both.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ SESSION 13 ============ -->
+    <section class="topic-panel" id="panel-s13">
+      <div class="eyebrow"><span class="pill session">Session 13</span><span class="pill memorize">No textbook &mdash; memorize</span></div>
+      <h2>Semantic Web, Ontology &amp; Knowledge Graphs</h2>
+      <p class="intro">A knowledge graph states facts as <strong>subject&ndash;predicate&ndash;object</strong> triples, e.g. (London, capital-of, England). <strong>RDF</strong> is the format for writing them; an <strong>ontology</strong> adds rules about what is allowed. The payoff arrives when two separate datasets refer to the <em>same real thing</em> through a shared identifier (URI) &mdash; recognising that merges both graphs, answering questions neither could alone.</p>
+
+      <span class="step-label">Concept &mdash; the layer cake</span>
+      <figure role="img" aria-label="The semantic web layer cake stack from URI and Unicode at the base through XML, RDF, RDFS, ontology OWL and rules, SPARQL query, up to logic proof and trust at the top">
+        <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="IBM Plex Mono" font-size="11.5">
+            <rect x="60" y="250" width="400" height="32" rx="5" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="260" y="270" text-anchor="middle" fill="currentColor">URI / IRI &nbsp;+&nbsp; Unicode</text>
+            <rect x="60" y="212" width="400" height="32" rx="5" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="260" y="232" text-anchor="middle" fill="currentColor">XML &mdash; syntax</text>
+            <rect x="60" y="174" width="400" height="32" rx="5" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.6"/>
+            <text x="260" y="194" text-anchor="middle" fill="var(--teal)" font-weight="600">RDF &mdash; triples (the data model)</text>
+            <rect x="60" y="136" width="400" height="32" rx="5" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="260" y="156" text-anchor="middle" fill="var(--teal)">RDFS &mdash; classes, subClassOf, domain, range</text>
+            <rect x="60" y="98" width="230" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="175" y="118" text-anchor="middle" fill="var(--accent-strong)" font-weight="600">OWL &mdash; ontology</text>
+            <rect x="298" y="98" width="162" height="32" rx="5" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="379" y="118" text-anchor="middle" fill="currentColor">Rules / RIF</text>
+            <rect x="60" y="60" width="400" height="32" rx="5" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="260" y="80" text-anchor="middle" fill="currentColor">SPARQL &mdash; query</text>
+            <rect x="60" y="22" width="400" height="32" rx="5" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="4,3"/>
+            <text x="260" y="42" text-anchor="middle" fill="var(--ink-soft)">Logic &middot; Proof &middot; Trust</text>
+          </g>
+          <text x="12" y="272" font-family="IBM Plex Sans" font-size="10" fill="var(--ink-soft)">identity</text>
+          <text x="12" y="196" font-family="IBM Plex Sans" font-size="10" fill="var(--teal)">data</text>
+          <text x="12" y="118" font-family="IBM Plex Sans" font-size="10" fill="var(--accent-strong)">meaning</text>
+          <text x="12" y="80" font-family="IBM Plex Sans" font-size="10" fill="var(--ink-soft)">access</text>
+        </svg>
+        <figcaption>Read bottom-up: you cannot have meaning (OWL) without data (RDF), and no data without stable identity (URI). The professor emphasises this stack specifically.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; merging two datasets</span>
+      <figure role="img" aria-label="An English bookstore dataset and a French bookstore dataset merging around a shared ISBN identifier node, with an added same-person glue statement linking the two separate author records">
+        <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="kg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <text x="14" y="16" font-family="IBM Plex Sans" font-size="11" fill="var(--teal)" font-weight="600">English dataset</text>
+          <text x="380" y="16" font-family="IBM Plex Sans" font-size="11" fill="var(--ink-soft)" font-weight="600">French dataset</text>
+
+          <g font-family="IBM Plex Mono" font-size="11">
+            <rect x="185" y="160" width="130" height="42" rx="21" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="250" y="178" text-anchor="middle" fill="var(--accent-strong)" font-weight="700">ISBN</text>
+            <text x="250" y="192" text-anchor="middle" fill="var(--accent-strong)" font-size="9.5">shared URI</text>
+
+            <rect x="25" y="58" width="145" height="32" rx="7" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="97" y="78" text-anchor="middle" fill="var(--teal)" font-size="10.5">"The Glass Palace"</text>
+            <rect x="25" y="166" width="145" height="30" rx="7" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="97" y="185" text-anchor="middle" fill="var(--teal)" font-size="10.5">author node</text>
+            <rect x="25" y="278" width="145" height="30" rx="7" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="97" y="297" text-anchor="middle" fill="var(--teal)" font-size="10.5">"Ghosh, Amitav"</text>
+
+            <rect x="330" y="58" width="150" height="32" rx="7" fill="none" stroke="currentColor"/>
+            <text x="405" y="78" text-anchor="middle" fill="currentColor" font-size="10">"Le Palais des Miroirs"</text>
+            <rect x="330" y="166" width="150" height="30" rx="7" fill="none" stroke="currentColor"/>
+            <text x="405" y="185" text-anchor="middle" fill="currentColor" font-size="10.5">auteur node</text>
+            <rect x="330" y="278" width="150" height="30" rx="7" fill="none" stroke="currentColor"/>
+            <text x="405" y="297" text-anchor="middle" fill="currentColor" font-size="10.5">"Ghosh, Amitav"</text>
+          </g>
+
+          <g stroke="var(--teal)" fill="none" stroke-width="1.3">
+            <path d="M200,162 L110,92" marker-end="url(#kg)"/>
+            <path d="M183,176 L173,180" marker-end="url(#kg)"/>
+            <path d="M97,196 L97,274" marker-end="url(#kg)"/>
+          </g>
+          <g stroke="currentColor" fill="none" stroke-width="1.3">
+            <path d="M300,162 L392,92" marker-end="url(#kg)"/>
+            <path d="M317,177 L326,181" marker-end="url(#kg)"/>
+            <path d="M405,196 L405,274" marker-end="url(#kg)"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="9.5" fill="var(--ink-soft)">
+            <text x="122" y="122">a:title</text><text x="140" y="170">a:author</text><text x="104" y="240">a:name</text>
+            <text x="332" y="122">f:titre</text><text x="252" y="170">f:auteur</text><text x="412" y="240">f:nom</text>
+          </g>
+
+          <path d="M172,293 L326,293" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#kg)"/>
+          <text x="250" y="330" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="var(--accent-strong)" font-weight="600">added glue: owl:sameAs &mdash; "these are one person"</text>
+          <text x="250" y="345" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="var(--ink-soft)">without this, the two author nodes stay strangers</text>
+        </svg>
+        <figcaption>The shared ISBN merges the graphs <em>structurally</em>. The dashed glue statement is what makes the author queryable across both &mdash; the point of the professor's example.</figcaption>
+      </figure>
+
+      <div class="panel-box">
+        <h3>Syntax to reproduce cold</h3>
+        <pre>&lt;Ian, hasColleague, Uli&gt;                    (a bare RDF triple)
+
+&lt;rdfs:Class rdf:ID="Female"&gt;
+  &lt;rdfs:subClassOf rdf:resource="#Animal"/&gt;
+  &lt;owl:disjointWith rdf:resource="#Male"/&gt;   &lt;!-- nothing can be both --&gt;
+&lt;/rdfs:Class&gt;
+
+"London is the capital of England. Westminster is located in London."
+  &rarr; (London, be_capital_of, England)
+  &rarr; (Westminster, locate_in, London)</pre>
+      </div>
+
+      <div class="practice">
+        <h3>Practice question &mdash; RDF triples</h3>
+        <p>Write RDF triples for: <em>"Isaac Newton formulated the laws of motion in 1687."</em></p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal">
+            <figure role="img" aria-label="Graph of the Newton sentence as two RDF triples: Isaac Newton formulated Laws of Motion, and Laws of Motion has year 1687">
+              <svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg">
+                <defs><marker id="kg2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+                <g font-family="IBM Plex Mono" font-size="11.5">
+                  <rect x="20" y="60" width="140" height="36" rx="18" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.6"/>
+                  <text x="90" y="83" text-anchor="middle" fill="var(--teal)">Isaac_Newton</text>
+                  <rect x="250" y="60" width="140" height="36" rx="18" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.6"/>
+                  <text x="320" y="83" text-anchor="middle" fill="var(--teal)">Laws_of_Motion</text>
+                  <rect x="480" y="60" width="110" height="36" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                  <text x="535" y="83" text-anchor="middle" fill="var(--accent-strong)">"1687"</text>
+                </g>
+                <g stroke="currentColor" fill="none" stroke-width="1.4">
+                  <path d="M162,78 L246,78" marker-end="url(#kg2)"/>
+                  <path d="M392,78 L476,78" marker-end="url(#kg2)"/>
+                </g>
+                <text x="204" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--ink-soft)">formulated</text>
+                <text x="434" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--ink-soft)">year</text>
+                <text x="20" y="130" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">(Isaac_Newton, formulated, Laws_of_Motion)</text>
+                <text x="20" y="150" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">(Laws_of_Motion, year, "1687")</text>
+                <text x="20" y="172" font-family="IBM Plex Sans" font-size="11" fill="var(--ink-soft)">Rounded = resources (things with URIs) &middot; square = a literal value</text>
+              </svg>
+              <figcaption>The date attaches to the <em>law</em>, not to Newton &mdash; picking the right subject for each triple is what these questions test.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ SESSION 14 ============ -->
+    <section class="topic-panel" id="panel-s14">
+      <div class="eyebrow"><span class="pill session">Session 14</span><span class="pill memorize">No textbook &mdash; memorize</span></div>
+      <h2>Retrieval Augmented Generation</h2>
+      <p class="intro">A plain LLM only knows its training data, so it goes stale, stays generic, and hallucinates. <strong>RAG</strong> retrieves relevant chunks of real text first (by embedding similarity, not keywords), then puts them in the prompt before generating. Making it work takes arithmetic: how many chunks fit the token budget, how a document splits into overlapping chunks, and whether latency budget remains for extras.</p>
+
+      <span class="step-label">Concept &mdash; the pipeline</span>
+      <figure role="img" aria-label="RAG pipeline where a user query is embedded and searched against an external knowledge base, the top chunks are added to the prompt, and the language model generates the answer, annotated with latency at each stage">
+        <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="rg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <g font-family="IBM Plex Mono" font-size="12">
+            <rect x="20" y="60" width="140" height="50" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="90" y="90" text-anchor="middle" fill="currentColor">User Query</text>
+
+            <rect x="200" y="60" width="150" height="50" rx="8" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="275" y="82" text-anchor="middle" fill="var(--teal)">Vector Search</text>
+            <text x="275" y="98" text-anchor="middle" fill="var(--teal)" font-size="10">embed &rarr; top-K</text>
+
+            <ellipse cx="275" cy="162" rx="55" ry="10" fill="none" stroke="var(--teal)"/>
+            <path d="M220,162 L220,180 A55 10 0 0 0 330,180 L330,162" fill="none" stroke="var(--teal)"/>
+            <text x="275" y="200" text-anchor="middle" fill="var(--teal)" font-size="10">External KB</text>
+
+            <rect x="400" y="60" width="150" height="50" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="475" y="82" text-anchor="middle" fill="currentColor">Prompt</text>
+            <text x="475" y="98" text-anchor="middle" fill="currentColor" font-size="10">query + 14 chunks</text>
+
+            <rect x="600" y="60" width="150" height="50" rx="8" fill="var(--surface-2)" stroke="currentColor"/>
+            <text x="675" y="82" text-anchor="middle" fill="currentColor">LLM Generation</text>
+            <text x="675" y="98" text-anchor="middle" fill="var(--ink-soft)" font-size="10">1600ms</text>
+
+            <rect x="800" y="60" width="85" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="842" y="90" text-anchor="middle" fill="var(--accent-strong)" font-weight="600">Answer</text>
+          </g>
+          <g stroke="currentColor" fill="none" stroke-width="1.3">
+            <path d="M160,85 L196,85" marker-end="url(#rg)"/>
+            <path d="M350,85 L396,85" marker-end="url(#rg)"/>
+            <path d="M550,85 L596,85" marker-end="url(#rg)"/>
+            <path d="M750,85 L796,85" marker-end="url(#rg)"/>
+          </g>
+          <path d="M275,110 L275,148" stroke="var(--teal)" fill="none" stroke-width="1.3" marker-end="url(#rg)"/>
+          <g font-family="IBM Plex Mono" font-size="10" fill="var(--ink-soft)">
+            <text x="162" y="76">150ms</text><text x="352" y="76">420ms</text>
+          </g>
+          <text x="450" y="232" text-anchor="middle" font-family="IBM Plex Sans" font-size="12.5" fill="currentColor">150 + 420 + 1600 = 2170ms of a 2500ms budget &rarr; <tspan fill="var(--good)" font-weight="700">330ms spare</tspan>, so a 300ms re-ranker fits</text>
+        </svg>
+        <figcaption>Every stage costs time. The exam question is usually whether one more stage still fits the budget.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; why stride, not chunk size, sets the count</span>
+      <figure role="img" aria-label="Overlapping chunk windows across a document showing that each chunk is 600 tokens but advances only 480 tokens because of the 120 token overlap, so stride not chunk size determines how many chunks are produced">
+        <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+          <text x="14" y="18" font-family="IBM Plex Sans" font-size="12" fill="var(--ink-soft)">Document (showing the first ~2000 of 18,200 tokens)</text>
+          <rect x="40" y="28" width="700" height="16" rx="3" fill="var(--surface-2)" stroke="currentColor" opacity="0.6"/>
+
+          <g font-family="IBM Plex Mono" font-size="10.5">
+            <rect x="40" y="62" width="210" height="30" rx="5" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="145" y="81" text-anchor="middle" fill="var(--teal)">chunk 1 &nbsp;(0&ndash;600)</text>
+
+            <rect x="208" y="102" width="210" height="30" rx="5" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="313" y="121" text-anchor="middle" fill="var(--teal)">chunk 2 &nbsp;(480&ndash;1080)</text>
+
+            <rect x="376" y="142" width="210" height="30" rx="5" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="481" y="161" text-anchor="middle" fill="var(--teal)">chunk 3 &nbsp;(960&ndash;1560)</text>
+
+            <rect x="544" y="182" width="210" height="30" rx="5" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="649" y="201" text-anchor="middle" fill="var(--teal)">chunk 4 &nbsp;(1440&ndash;2040)</text>
+          </g>
+
+          <rect x="208" y="62" width="42" height="30" fill="var(--accent)" opacity="0.28"/>
+          <rect x="376" y="102" width="42" height="30" fill="var(--accent)" opacity="0.28"/>
+          <rect x="544" y="142" width="42" height="30" fill="var(--accent)" opacity="0.28"/>
+
+          <g stroke="var(--accent)" stroke-width="1.2">
+            <path d="M40,232 L208,232"/>
+            <path d="M40,227 L40,237"/><path d="M208,227 L208,237"/>
+          </g>
+          <text x="124" y="250" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--accent-strong)" font-weight="600">stride = 480</text>
+          <text x="230" y="236" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">&larr; each chunk starts only 480 tokens later, not 600 &mdash; shaded band is the 120-token overlap</text>
+
+          <text x="14" y="272" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">stride = 600 &minus; 120 = 480 &nbsp;&rarr;&nbsp; chunks = ceil(18200 / 480) = <tspan fill="var(--accent-strong)" font-weight="600">38</tspan> &nbsp;(ceiling: a partial tail chunk still counts)</text>
+        </svg>
+        <figcaption>The classic mistake is dividing by chunk size (600). Overlap means the window advances by the <em>stride</em>, which produces more chunks, not fewer.</figcaption>
+      </figure>
+
+      <div class="panel-box">
+        <h3>Formulas to have cold</h3>
+        <pre>Token budget:  Available  = MaxContext &minus; (SystemPrompt + Query)
+               MaxChunks  = floor(Available / ChunkSize)      [floor: never overflow]
+Chunking:      Stride     = ChunkSize &minus; Overlap
+               NumChunks  = ceil(DocLength / Stride)          [ceil: tail still counts]
+Retrieval:     Precision  = relevant_retrieved / total_retrieved
+               Recall     = relevant_retrieved / total_relevant
+Latency:       Total      = Embedding + Retrieval + (Re-ranking) + Generation</pre>
+      </div>
+
+      <div class="practice">
+        <h3>Practice questions &mdash; RAG arithmetic</h3>
+        <p><strong>1.</strong> Max context = 4096, system prompt = 250, query = 180, chunk size = 400. How many chunks fit?</p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal">
+            <figure role="img" aria-label="Stacked bar showing the 4096 token context split into 250 tokens of system prompt, 180 tokens of query, and 3666 tokens available holding nine chunks of 400 tokens each">
+              <svg viewBox="0 0 660 170" xmlns="http://www.w3.org/2000/svg">
+                <text x="16" y="18" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">4096-token context window</text>
+                <rect x="16" y="28" width="60" height="30" fill="var(--warn-soft)" stroke="var(--warn)"/>
+                <text x="46" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--warn)">250</text>
+                <rect x="76" y="28" width="43" height="30" fill="var(--warn-soft)" stroke="var(--warn)"/>
+                <text x="97" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--warn)">180</text>
+                <rect x="119" y="28" width="525" height="30" fill="var(--teal-soft)" stroke="var(--teal)"/>
+                <text x="381" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--teal)">3666 available</text>
+                <text x="46" y="74" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="var(--ink-soft)">system</text>
+                <text x="97" y="74" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="var(--ink-soft)">query</text>
+
+                <g font-family="IBM Plex Mono" font-size="9">
+                  <rect x="119" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="146" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                  <rect x="177" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="204" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                  <rect x="235" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="262" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                  <rect x="293" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="320" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                  <rect x="351" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="378" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                  <rect x="409" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="436" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                  <rect x="467" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="494" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                  <rect x="525" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="552" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                  <rect x="583" y="92" width="55" height="22" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="610" y="107" text-anchor="middle" fill="var(--teal)">400</text>
+                </g>
+                <text x="16" y="140" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">Available = 4096 &minus; (250 + 180) = 3666</text>
+                <text x="16" y="158" font-family="IBM Plex Mono" font-size="11.5" fill="var(--accent-strong)" font-weight="600">floor(3666 / 400) = 9 chunks &nbsp;(66 tokens wasted &mdash; that's fine, overflow is not)</text>
+              </svg>
+              <figcaption>Nine chunks fit; a tenth would need 4000 tokens and overflow the window. Always floor.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <p style="margin-top:14px"><strong>2.</strong> Total allowed = 3000ms; embedding = 180ms, retrieval = 500ms, generation = 1900ms. Does a 380ms re-ranking step fit?</p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal"><pre>Used      = 180 + 500 + 1900 = 2580ms
+Remaining = 3000 &minus; 2580     = 420ms
+380ms &le; 420ms  &rarr;  yes, it fits (with 40ms to spare)</pre></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ SESSION 15 ============ -->
+    <section class="topic-panel" id="panel-s15">
+      <div class="eyebrow"><span class="pill session">Session 15</span><span class="pill memorize">No textbook &mdash; memorize</span></div>
+      <h2>Text Summarization</h2>
+      <p class="intro"><strong>Extractive</strong> summarization picks existing sentences (a highlighter); <strong>abstractive</strong> writes new ones (a pen). <strong>LexRank</strong> builds a graph where sentences are nodes and edges are similarity, then picks the most central &mdash; the same idea as ranking web pages. <strong>ROUGE</strong> evaluates a summary by counting n-grams it shares with human references.</p>
+
+      <span class="step-label">Concept &mdash; two ways to summarize</span>
+      <figure role="img" aria-label="Comparison showing extractive summarization copying two sentences verbatim from the source while abstractive summarization generates a new sentence containing words that appear nowhere in the source">
+        <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="sm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <text x="14" y="18" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)" font-weight="600">SOURCE</text>
+          <g font-family="IBM Plex Mono" font-size="10.5">
+            <rect x="14" y="28" width="200" height="22" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/>
+            <text x="22" y="43" fill="var(--good)">S1 Rowling won her case.</text>
+            <rect x="14" y="56" width="200" height="22" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.6"/>
+            <text x="22" y="71" fill="var(--ink-soft)">S2 The judge ruled Friday.</text>
+            <rect x="14" y="84" width="200" height="22" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/>
+            <text x="22" y="99" fill="var(--good)">S3 The book was banned.</text>
+            <rect x="14" y="112" width="200" height="22" rx="4" fill="var(--surface-2)" stroke="currentColor" opacity="0.6"/>
+            <text x="22" y="127" fill="var(--ink-soft)">S4 Fans reacted online.</text>
+          </g>
+
+          <path d="M220,60 L288,60" stroke="var(--good)" fill="none" stroke-width="1.5" marker-end="url(#sm)"/>
+          <text x="254" y="52" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="var(--good)">copy</text>
+          <text x="300" y="26" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="var(--good)">EXTRACTIVE &mdash; the highlighter</text>
+          <g font-family="IBM Plex Mono" font-size="10.5">
+            <rect x="300" y="36" width="200" height="22" rx="4" fill="var(--good-soft)" stroke="var(--good)"/>
+            <text x="308" y="51" fill="var(--good)">S1 Rowling won her case.</text>
+            <rect x="300" y="64" width="200" height="22" rx="4" fill="var(--good-soft)" stroke="var(--good)"/>
+            <text x="308" y="79" fill="var(--good)">S3 The book was banned.</text>
+          </g>
+          <text x="514" y="52" font-family="IBM Plex Sans" font-size="10.5" fill="var(--ink-soft)">every word</text>
+          <text x="514" y="66" font-family="IBM Plex Sans" font-size="10.5" fill="var(--ink-soft)">already existed</text>
+
+          <path d="M220,110 L288,140" stroke="var(--accent)" fill="none" stroke-width="1.5" marker-end="url(#sm)"/>
+          <text x="248" y="140" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="var(--accent-strong)">rewrite</text>
+          <text x="300" y="132" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="var(--accent-strong)">ABSTRACTIVE &mdash; the pen</text>
+          <g font-family="IBM Plex Mono" font-size="10.5">
+            <rect x="300" y="142" width="290" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="308" y="157" fill="var(--accent-strong)">Rowling successfully blocked the</text>
+            <text x="308" y="170" fill="var(--accent-strong)">encyclopedia's publication.</text>
+          </g>
+          <text x="300" y="196" font-family="IBM Plex Sans" font-size="10.5" fill="var(--accent-strong)">"successfully blocked" appears nowhere in the source</text>
+
+          <text x="14" y="228" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">Three-act extractive pipeline: <tspan fill="currentColor" font-weight="600">1 Content Selection</tspan> &rarr; <tspan fill="currentColor" font-weight="600">2 Information Ordering</tspan> &rarr; <tspan fill="currentColor" font-weight="600">3 Sentence Realization</tspan></text>
+        </svg>
+        <figcaption>Abstractive output is fluent but risks inventing facts; extractive output is always faithful but can read choppily.</figcaption>
+      </figure>
+
+      <span class="step-label">Mechanism &mdash; LexRank centrality</span>
+      <figure role="img" aria-label="LexRank sentence similarity graph with five nodes where sentence two has the heaviest combined edge weight totalling two point four and is selected as the most central sentence">
+        <svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="currentColor" opacity="0.65">
+            <line x1="240" y1="60" x2="358" y2="145" stroke-width="2.5"/>
+            <line x1="240" y1="60" x2="322" y2="270" stroke-width="2"/>
+            <line x1="358" y1="145" x2="322" y2="270" stroke-width="2.5"/>
+            <line x1="358" y1="145" x2="150" y2="270" stroke-width="3"/>
+            <line x1="358" y1="145" x2="110" y2="145" stroke-width="2.5"/>
+            <line x1="322" y1="270" x2="110" y2="145" stroke-width="4"/>
+            <line x1="150" y1="270" x2="110" y2="145" stroke-width="1.5"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="10.5" fill="var(--ink-soft)">
+            <text x="292" y="96">.5</text><text x="268" y="180">.4</text><text x="346" y="202">.5</text>
+            <text x="232" y="222">.8</text><text x="228" y="138">.6</text><text x="212" y="212">.5</text><text x="122" y="216">.3</text>
+          </g>
+          <g>
+            <circle cx="240" cy="60" r="24" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/>
+            <text x="240" y="65" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="currentColor">S1</text>
+            <circle cx="358" cy="145" r="35" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.4"/>
+            <text x="358" y="146" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="var(--accent-strong)" font-weight="700">S2</text>
+            <text x="358" y="160" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--accent-strong)">&Sigma;=2.4</text>
+            <circle cx="322" cy="270" r="28" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/>
+            <text x="322" y="276" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="currentColor">S3</text>
+            <circle cx="150" cy="270" r="22" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/>
+            <text x="150" y="276" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="currentColor">S4</text>
+            <circle cx="110" cy="145" r="27" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.4"/>
+            <text x="110" y="151" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="currentColor">S5</text>
+          </g>
+          <text x="440" y="60" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">Edge weight = how similar</text>
+          <text x="440" y="76" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">two sentences are.</text>
+          <text x="440" y="102" font-family="IBM Plex Sans" font-size="11.5" fill="var(--accent-strong)" font-weight="600">S2: .5+.5+.6+.8 = 2.4</text>
+          <text x="440" y="118" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">S3: .4+.5+.8 = 1.7</text>
+          <text x="440" y="134" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">S5: .6+.5+.3 = 1.4</text>
+          <text x="310" y="325" text-anchor="middle" font-family="IBM Plex Sans" font-size="12.5" fill="var(--accent-strong)" font-weight="600">S2 is most central &rarr; extracted as the summary sentence</text>
+        </svg>
+        <figcaption>Centrality, not any single strong link, decides. A sentence similar to <em>many</em> others is probably the core theme.</figcaption>
+      </figure>
+
+      <div class="panel-box">
+        <h3>Worked example &mdash; ROUGE-2</h3>
+        <p>Query: "What is water spinach?" Three human references contribute 10 + 9 + 9 = 28 bigrams. The system summary matches 3, 3, and 6 of them respectively.</p>
+        <pre>ROUGE-2 = (3 + 3 + 6) / 28 = 12/28 = 0.43   (43%)</pre>
+        <p>ROUGE = "Recall-Oriented Understudy for Gisting Evaluation." Weakness: it cannot reward a valid synonym, which penalises good abstractive summaries.</p>
+      </div>
+
+      <div class="practice">
+        <h3>Practice question &mdash; ROUGE-2</h3>
+        <p>Query: "What is a solar panel?"<br>
+        <strong>H1:</strong> "A solar panel converts sunlight into electricity."<br>
+        <strong>H2:</strong> "Solar panels generate electricity from sunlight."<br>
+        <strong>H3:</strong> "Panels convert sunlight to electric power."<br>
+        <strong>System:</strong> "Solar panels convert sunlight into electricity."<br>
+        Compute ROUGE-2.</p>
+        <details>
+          <summary>Show worked answer</summary>
+          <div class="reveal">
+            <figure role="img" aria-label="ROUGE-2 bigram matching grid showing which of the system's five bigrams appear in each of the three human references, totalling five matches against sixteen reference bigrams">
+              <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+                <text x="14" y="18" font-family="IBM Plex Sans" font-size="11.5" fill="var(--ink-soft)">SYSTEM BIGRAMS (5)</text>
+                <g font-family="IBM Plex Mono" font-size="10">
+                  <rect x="14" y="28" width="122" height="22" rx="4" fill="var(--surface-2)" stroke="currentColor"/><text x="75" y="43" text-anchor="middle" fill="currentColor">solar&middot;panels</text>
+                  <rect x="144" y="28" width="130" height="22" rx="4" fill="var(--surface-2)" stroke="currentColor"/><text x="209" y="43" text-anchor="middle" fill="currentColor">panels&middot;convert</text>
+                  <rect x="282" y="28" width="138" height="22" rx="4" fill="var(--surface-2)" stroke="currentColor"/><text x="351" y="43" text-anchor="middle" fill="currentColor">convert&middot;sunlight</text>
+                  <rect x="428" y="28" width="122" height="22" rx="4" fill="var(--surface-2)" stroke="currentColor"/><text x="489" y="43" text-anchor="middle" fill="currentColor">sunlight&middot;into</text>
+                  <rect x="558" y="28" width="128" height="22" rx="4" fill="var(--surface-2)" stroke="currentColor"/><text x="622" y="43" text-anchor="middle" fill="currentColor">into&middot;electricity</text>
+                </g>
+
+                <g font-family="IBM Plex Mono" font-size="10.5">
+                  <text x="14" y="88" fill="var(--ink-soft)">H1 (6 bigrams)</text>
+                  <rect x="428" y="76" width="122" height="16" rx="3" fill="var(--good-soft)" stroke="var(--good)"/>
+                  <rect x="558" y="76" width="128" height="16" rx="3" fill="var(--good-soft)" stroke="var(--good)"/>
+                  <text x="330" y="88" fill="var(--good)" font-weight="600">2 matches &rarr;</text>
+
+                  <text x="14" y="124" fill="var(--ink-soft)">H2 (5 bigrams)</text>
+                  <rect x="14" y="112" width="122" height="16" rx="3" fill="var(--good-soft)" stroke="var(--good)"/>
+                  <text x="330" y="124" fill="var(--good)" font-weight="600">1 match &rarr;</text>
+
+                  <text x="14" y="160" fill="var(--ink-soft)">H3 (5 bigrams)</text>
+                  <rect x="144" y="148" width="130" height="16" rx="3" fill="var(--good-soft)" stroke="var(--good)"/>
+                  <rect x="282" y="148" width="138" height="16" rx="3" fill="var(--good-soft)" stroke="var(--good)"/>
+                  <text x="440" y="160" fill="var(--good)" font-weight="600">&larr; 2 matches</text>
+                </g>
+
+                <line x1="14" y1="180" x2="686" y2="180" stroke="currentColor" opacity="0.25"/>
+                <text x="14" y="204" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">denominator = 6 + 5 + 5 = 16 reference bigrams</text>
+                <text x="14" y="224" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">numerator   = 2 + 1 + 2 = 5 matches</text>
+                <text x="14" y="244" font-family="IBM Plex Mono" font-size="12.5" fill="var(--accent-strong)" font-weight="600">ROUGE-2 = 5/16 = 0.3125  (31.25%)</text>
+              </svg>
+              <figcaption>Bigrams must match exactly: "solar&middot;panel" (H1) does not match "solar&middot;panels" (system). That strictness is ROUGE's known weakness.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.nav-btn');
+  var panels = document.querySelectorAll('.topic-panel');
+  function activate(target, persist) {
+    panels.forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + target); });
+    buttons.forEach(function (b) { b.setAttribute('aria-current', b.dataset.target === target ? 'true' : 'false'); });
+    window.scrollTo(0, 0);
+    if (persist) { try { localStorage.setItem('atlas-last-tab', target); } catch (e) {} }
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { activate(b.dataset.target, true); });
+  });
+  var last = null;
+  try { last = localStorage.getItem('atlas-last-tab'); } catch (e) {}
+  if (last && document.getElementById('panel-' + last)) { activate(last, false); }
+
+  document.querySelectorAll('.stepped').forEach(function (fig) {
+    var total = parseInt(fig.getAttribute('data-steps'), 10);
+    var cur = 1;
+    var readout = fig.querySelector('.step-readout');
+    var prev = fig.querySelector('.step-prev');
+    var next = fig.querySelector('.step-next');
+    var reset = fig.querySelector('.step-reset');
+    var notes = fig.querySelectorAll('[data-step-note]');
+    var cumulative = fig.querySelectorAll('[data-step]');
+    var exclusive = fig.querySelectorAll('[data-step-only]');
+
+    function render() {
+      cumulative.forEach(function (el) {
+        el.style.opacity = (parseInt(el.getAttribute('data-step'), 10) <= cur) ? '1' : '0';
+      });
+      exclusive.forEach(function (el) {
+        el.style.opacity = (parseInt(el.getAttribute('data-step-only'), 10) === cur) ? '1' : '0.14';
+      });
+      notes.forEach(function (n) {
+        n.hidden = (parseInt(n.getAttribute('data-step-note'), 10) !== cur);
+      });
+      readout.textContent = 'Step ' + cur + ' / ' + total;
+      prev.disabled = (cur === 1);
+      next.disabled = (cur === total);
+    }
+    next.addEventListener('click', function () { if (cur < total) { cur++; render(); } });
+    prev.addEventListener('click', function () { if (cur > 1) { cur--; render(); } });
+    reset.addEventListener('click', function () { cur = 1; render(); });
+    render();
+  });
+})();
+</script>
